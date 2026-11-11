@@ -1,0 +1,20 @@
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+.venv/
+venv/
+
+# Environment Variables
+.env
+.env.*
+
+# Captured Packets
+*.pcap
+*.pcapng
+
+# IDE / OS
+.vscode/
+.DS_Store

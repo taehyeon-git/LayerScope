@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LayerScope</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>LayerScope</h1>
+      <p>Network Packet & Protocol Visualizer</p>
+    </header>
+
+    <section class="panel">
+      <h2>PCAP Upload</h2>
+      <form id="uploadForm">
+        <input
+          id="pcapFile"
+          type="file"
+          accept=".pcap,.pcapng"
+          required
+        >
+        <button type="submit">Analyze</button>
+      </form>
+      <p id="status">PCAP 파일을 선택해주세요.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Packets</h2>
+      <div id="packetList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Protocol Layers</h2>
+      <div id="layerView">
+        분석할 패킷을 선택해주세요.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
