@@ -18,3 +18,7 @@ venv/
 # IDE / OS
 .vscode/
 .DS_Store
+
+# Local verification output
+.pytest_cache/
+reports/

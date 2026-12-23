@@ -1,0 +1,29 @@
+Official source: https://github.com/rhysd/actionlint/releases/tag/v1.7.12
+Checksum manifest SHA256: 433028cf0ba3c42163ea1a668dedce30fcdbe84fe912b1a5e288c006eab8a4f5
+Windows amd64 archive SHA256: 6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9
+Official SHA256 verification: PASS
+Version:
+1.7.12
+installed by downloading from release page
+built with go1.26.1 compiler for windows/amd64
+Command: work/actionlint-1.7.12/actionlint.exe .github/workflows/security-ci.yml
+No diagnostics.
+Exit code: 0
+
+Revalidation after adding development-tooling SCA audit:
+Recorded at: 2026-12-23T03:44:31.7506845Z
+Command: work/actionlint-1.7.12/actionlint.exe .github/workflows/security-ci.yml
+No diagnostics.
+Exit code: 0
+
+Revalidation after changing tooling audit to the complete installed environment:
+Recorded at: 2026-12-23T03:49:17.8451227Z
+Command: work/actionlint-1.7.12/actionlint.exe .github/workflows/security-ci.yml
+No diagnostics.
+Exit code: 0
+
+Revalidation after adding the Bandit JSON processing-error guard:
+Recorded at: 2026-12-23T03:52:58.8409635Z
+Command: work/actionlint-1.7.12/actionlint.exe .github/workflows/security-ci.yml
+No diagnostics.
+Exit code: 0

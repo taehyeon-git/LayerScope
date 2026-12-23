@@ -1,0 +1,6 @@
+[bandit]
+# Test assertions and generated/local environments are outside application scope.
+# Leading wildcards match the ./ prefix added by recursive discovery.
+# Python fnmatch normalizes these separators on Windows as well as POSIX.
+# No security rules or severities are skipped.
+exclude = */tests/*,*/.venv/*,*/venv/*,*/.git/*,*/.pytest_cache/*,*/reports/*

@@ -1,0 +1,108 @@
+{
+  "verified_at_utc": "2026-12-23T03:53:51.324621+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "base_commit": "79aaa3780a030b0f9d47c2b469a392c35c53e6bc",
+  "branch": "feat/security-ci",
+  "commands": [
+    {
+      "name": "pip-check",
+      "command": "python -m pip check",
+      "started_at_utc": "2026-12-23T03:45:22.465630+00:00",
+      "exit_code": 0,
+      "log": "pip-check.log"
+    },
+    {
+      "name": "pytest",
+      "command": "python -m pytest -q --junitxml=reports/pytest.xml",
+      "started_at_utc": "2026-12-23T03:45:23.284057+00:00",
+      "exit_code": 0,
+      "log": "pytest.log"
+    },
+    {
+      "name": "bandit",
+      "command": "python -m bandit -r . -f json -o reports/bandit.json",
+      "started_at_utc": "2026-12-23T03:45:27.685418+00:00",
+      "exit_code": 0,
+      "log": "bandit.log"
+    },
+    {
+      "name": "pip-audit",
+      "command": "python -m pip_audit -r requirements.txt --strict --progress-spinner off --aliases on -f json -o reports/pip-audit.json",
+      "started_at_utc": "2026-12-23T03:45:28.604812+00:00",
+      "exit_code": 0,
+      "log": "pip-audit.log"
+    },
+    {
+      "name": "pip-audit-dev",
+      "command": "python -m pip_audit --strict --progress-spinner off --aliases on -f json -o reports/pip-audit-dev.json",
+      "started_at_utc": "2026-12-23T03:50:17.437584+00:00",
+      "exit_code": 0,
+      "log": "pip-audit-dev.log"
+    },
+    {
+      "name": "bandit-processing-error-guard",
+      "command": "python -c <workflow JSON errors guard>",
+      "started_at_utc": "2026-12-23T03:53:51.225759+00:00",
+      "exit_code": 0,
+      "log": "bandit-final-guard.log"
+    }
+  ],
+  "sha256": {
+    "requirements.txt": "0970c91fe4f601c3a347212f3dc69959decbf1a42d783cf05d855cafb29b55f9",
+    "requirements-dev.txt": "96ea51111cefc76b670fc62a11e0913f008576550c1fb4e750ea2a91ef11ae06",
+    ".bandit": "a462b882768dfb8e4b25700adf6c5465f85dc4defd9e0ef8f4f66d2a478a49e7",
+    ".github/workflows/security-ci.yml": "1e8c0e7504c1fe1414fc104cb9e11bc52938d5579b11a4593031c03cce626763",
+    "main.py": "0b189e0bb0210c7901b206b92da8330a73259e6a6b0e92be463048ab4639e466",
+    "packet_parser.py": "66dc79808267a735eed87faaee90f74eda1be80c7e5ddb1c9dee3e28670d0f5b",
+    "tests/conftest.py": "b17b18a6cafb0c34d0a896c889ae79ccb44e7b6ed32b6647272f96a9066d18fd",
+    "tests/test_api.py": "3e4812daef6dfede5ed0d99f7cc6f071862d719bdfd85bb7d464fe742da877e2",
+    "tests/test_packet_parser.py": "ae3047dee40d2398d05cab8e50d74ac29b86a790c42b3a2562cc78789928141c",
+    "pytest.ini": "6a96ba0e2d5a8296fb90f474da9d2f0173d3e41eba18965513f711104155f913"
+  },
+  "github_actions_executed": false,
+  "skydive_ui_validation_completed": false,
+  "skydive_stop_reason": "Computer Use could not verify whether the current browser URL is allowed.",
+  "installed_environment_audit": {
+    "declared_active_pins": 52,
+    "installed_packages": 52,
+    "audited_packages": 52,
+    "vulnerabilities": 0,
+    "skipped_packages": 0,
+    "pip_version_audited": "26.3.1",
+    "packaging_version_audited": "26.4",
+    "all_names_and_versions_match": true
+  },
+  "live_http_smoke": {
+    "passed": 6,
+    "total": 6,
+    "report": "http-smoke.json",
+    "ui_verified": false
+  },
+  "workflow_validation": {
+    "tool": "actionlint",
+    "version": "1.7.12",
+    "exit_code": 0,
+    "log": "actionlint.log"
+  },
+  "development_dependency_remediation": {
+    "package": "pip",
+    "before": "26.1.2",
+    "after": "26.3.1",
+    "id": "PYSEC-2026-3721",
+    "aliases": [
+      "CVE-2026-13346",
+      "GHSA-qwm4-qh6w-59xr"
+    ],
+    "unique_advisories_before": 1,
+    "duplicate_entries_before": 2,
+    "before_report": "pip-audit-dev-before.json",
+    "after_report": "pip-audit-dev.json"
+  },
+  "bandit_processing_errors_rejected": {
+    "reproduced_bandit_exit_code": 0,
+    "error_fixture_guard_exit_code": 1,
+    "clean_report_guard_exit_code": 0,
+    "log": "bandit-processing-error-guard.log"
+  }
+}

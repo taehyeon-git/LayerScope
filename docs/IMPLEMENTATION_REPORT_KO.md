@@ -1,0 +1,129 @@
+# LayerScope Secure CI 구현·검증 보고서
+
+검증일: 2026-12-23. 기준 커밋: `79aaa3780a030b0f9d47c2b469a392c35c53e6bc`.
+로컬 구현 브랜치: `feat/security-ci`. 실제 실행 증거는 [evidence/](evidence/)에 보관했다.
+
+## 1. 구현 요약
+
+기존 LayerScope에 pytest 기능 테스트, Bandit 정적 보안 분석, pip-audit 의존성 감사를 통합했다. GitHub Actions가 `main` Push와 `main` 대상 Pull Request에서 세 검사를 독립적으로 실행하도록 구성했다. 수동 실행 트리거도 제공한다.
+
+`main.py`, `packet_parser.py`, `templates/`, `static/`의 원본 기능과 UI 코드는 수정하지 않았다. 새 로컬 복제본에서 작업했으므로 다른 작업 폴더의 미커밋 변경은 건드리지 않았다. 원격 Push·PR 생성·병합·배포·저장소 설정 변경은 수행하지 않았다.
+
+## 2. 변경 파일
+
+| 파일 | 변경과 역할 |
+| --- | --- |
+| `tests/conftest.py` | 함수 단위 TestClient, 메모리 PCAP 및 임시 PCAPNG fixture |
+| `tests/test_api.py` | 메인 페이지·정적 자원·정상 업로드·확장자·빈 파일·크기 경계·파싱 오류 |
+| `tests/test_packet_parser.py` | Ethernet/IPv4/TCP/UDP 필드, HTTP 판별, 처음 100개 제한 |
+| `pytest.ini` | 테스트 디렉터리와 출력 옵션 |
+| `requirements.txt` | 직접 실행 의존성 4개와 전이 의존성을 포함한 16개 버전 고정 |
+| `requirements-dev.txt` | 실행 의존성 참조 및 개발·검사 도구 36개 버전 고정 |
+| `.bandit` | Windows/POSIX에서 테스트·가상환경·생성물 제외, 보안 규칙 제외 없음 |
+| `.github/workflows/security-ci.yml` | 독립 Job 3개, 최소 권한, Action SHA 고정, 실패 결과 보존 |
+| `.gitignore` | 로컬 pytest 캐시와 생성 보고서 제외 |
+| `README.md` | 기존 내용 유지, DevSecOps Security Pipeline 섹션 추가 |
+| `docs/SECURITY_CI_KO.md` | 한국어 원리·구현·실행·분석·재현·한계 설명 |
+| `docs/IMPLEMENTATION_REPORT_KO.md` | 이 최종 보고서 |
+| `docs/evidence/` | 실제 명령 로그, 종료 코드, JSON/XML, 수정 전후 증거 |
+
+## 3. DevSecOps 아키텍처
+
+```mermaid
+flowchart LR
+    A[Developer] --> B[GitHub PR to main / main Push]
+    B --> C[GitHub Actions]
+    C --> D[Functional Tests / pytest]
+    C --> E[SAST / Bandit]
+    C --> F[SCA / pip-audit runtime + dev]
+    D --> G[PASS / FAIL · 로그 · Artifact]
+    E --> G
+    F --> G
+    G --> H[분석 → 수정 → 재검증]
+```
+
+각 Job은 `ubuntu-latest`에서 Python `3.14`를 준비하고 고정 의존성을 설치한 뒤 `pip check`를 실행한다. `contents: read`, `persist-credentials: false`, 20분 제한을 적용했다. 보고서는 실패 후에도 출력·업로드하며 7일 보관한다. 실패한 검사에 `continue-on-error`나 강제 성공 옵션을 적용하지 않았다.
+
+공식 Actions는 검증한 릴리즈의 전체 SHA로 고정했다: [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [setup-python v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0), [upload-artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2). 프로젝트 Secrets와 `pull_request_target`은 사용하지 않는다.
+
+## 4. 테스트 결과
+
+실행 환경은 Windows / CPython **3.14.6**이며 격리된 가상환경을 사용했다. 아래 `python`은 이 가상환경의 Python을 뜻한다. 정확한 시간·종료 코드·검증 파일 SHA256은 [validation.json](evidence/validation.json)에 기록했다.
+
+| 실제 실행 명령 | 결과 | 증거 |
+| --- | --- | --- |
+| `python -m pip check` | PASS, 종료 0 | [로그](evidence/pip-check.log) |
+| `python -m pytest -q --junitxml=reports/pytest.xml` | PASS: 30 passed, 경고 1건, 종료 0 | [로그](evidence/pytest.log), [JUnit](evidence/pytest.xml) |
+| `python -m bandit -r . -f json -o reports/bandit.json` | PASS: finding 0, 오류 0, 종료 0 | [JSON](evidence/bandit.json) |
+| `python -m pip_audit -r requirements.txt --strict --progress-spinner off --aliases on -f json -o reports/pip-audit.json` | PASS: 실행 의존성 16개, 알려진 취약점 0 | [JSON](evidence/pip-audit.json) |
+| `python -m pip_audit --strict --progress-spinner off --aliases on -f json -o reports/pip-audit-dev.json` | PASS: 설치된 실행·개발 패키지 52개, 누락·취약점 0, 종료 0 | [JSON](evidence/pip-audit-dev.json) |
+| `actionlint .github/workflows/security-ci.yml` (v1.7.12) | PASS, 진단 없음, 종료 0 | [로그](evidence/actionlint.log) |
+| 실제 Uvicorn 서버에 대한 loopback HTTP 요청 | PASS: 6/6 | [응답 기록](evidence/http-smoke.json), [서버 로그](evidence/http-server.log) |
+
+HTTP 검증에서는 메인 페이지 200, 정상 합성 PCAP의 두 패킷 분석 200, 잘못된 확장자·빈 파일·손상 파일 400, 5 MiB 초과 413을 확인했다. 처음 분리된 실행 세션 간 연결은 timeout이 발생했으며, 서버와 검사기를 같은 실행 환경에서 함께 시작해 위 결과를 확인하고 해당 서버를 종료했다. 외부 서버에는 접속하지 않았다.
+
+자동 테스트는 실제 스니핑·외부 네트워크·관리자 권한 없이 실행된다. 정확히 5 MiB인 크기 경계 테스트에서는 파서를 대체해 크기 검사만 분리했고, 정상·손상 PCAP 검증은 별도 수행했다. Starlette의 `httpx` 폐기 예정 경고 1건은 숨기지 않았으며 테스트 실패나 취약점으로 오분류하지 않았다.
+
+## 5. 보안 분석 결과
+
+**SAST:** 애플리케이션 두 파일 **119 LOC**를 검사해 finding 0, 처리 오류 0, 규칙 skip 0을 확인했다. 정책은 LOW를 포함한 모든 finding 실패다. 초기 Windows 실행의 B101 51건은 테스트 `assert`가 제외되지 않은 범위 설정 문제였다. [초기 결과](evidence/bandit-initial-exclusion.json)를 보존하고 경로 glob을 수정했으며, 앱 파일이 검사 대상에 남아 있는지 확인했다.
+
+Bandit 1.9.4는 구문 오류가 있는 파일의 분석에 실패해도 finding이 없으면 종료 0이 될 수 있음을 별도 임시 파일로 재현했다. SAST Job은 Bandit 실행 직후 JSON의 `errors`도 검사해 하나라도 있으면 실패하게 했다. 실제 오류 fixture에서는 Bandit 종료 0 → 추가 검증 종료 1, 정상 보고서에서는 검증 종료 0을 확인했다. [오류 보고서](evidence/bandit-processing-error.json), [검증 로그](evidence/bandit-processing-error-guard.log). 구문 오류 파일은 앱에 추가하지 않았다.
+
+**실행 의존성 SCA:** 직접·전이 패키지 16개에서 조회 시점의 알려진 취약점 0건을 확인했다. 원본은 버전 미지정이어서 원본 개발 환경에 실제 설치됐던 버전의 안전성은 판단할 수 없다. 새 환경에서 해결한 버전을 기능 테스트로 검증한 후 고정했다.
+
+**개발 도구 SCA:** pip **26.1.2**에서 `PYSEC-2026-3721` / `CVE-2026-13346` / `GHSA-qwm4-qh6w-59xr`를 발견했다. 도구는 2건으로 출력했으나 동일 식별자가 중복된 것으로 **고유 취약점 1건**이다. [수정 전 JSON](evidence/pip-audit-dev-before.json), [실패 로그](evidence/pip-audit-dev-before.log).
+
+공식 advisory의 수정 버전은 **26.2.0** 이상이다. pip **26.3.1**로 업데이트하고 고정했다. 악성 패키지 인덱스 URL 처리 조건에서 영향을 주는 개발·공급망 의존성 문제이며 앱 코드 결함이나 오탐으로 처리하지 않았다. [공식 Advisory](https://github.com/advisories/GHSA-qwm4-qh6w-59xr), [pip 변경 기록](https://pip.pypa.io/en/stable/news/).
+
+최종 수정 후 **설치 패키지 52개 전체에서 알려진 취약점 0, skip 0, 종료 0**을 확인했다. pip `26.3.1`과 packaging `26.4`도 실제 감사 목록에 포함됐다. requirements의 활성 버전 고정 52개, 설치된 배포 패키지 52개, 감사한 52개의 이름·버전이 모두 일치한다. [개발 의존성 JSON](evidence/pip-audit-dev.json), [명령 종료 코드와 대상 대조](evidence/validation.json).
+
+범위 검증 중 requirements 기반 수정 후 보고서에는 pip와 packaging이 빠진 50개만 기록된 것을 확인했다. [해당 보고서](evidence/pip-audit-dev-resolver-after.json)를 보존하고, 개발 도구 감사는 **격리 환경에 실제 설치된 전체 패키지**를 검사하도록 변경했다. 실행 의존성의 `-r requirements.txt` 감사는 전이 의존성 해결을 유지한다. CI에도 이 두 감사 방식을 적용했다. 취약점 ID 예외, `--no-deps`, 보안 검사 성공 강제 옵션은 적용하지 않았다.
+
+## 6. 탐지·수정 실험
+
+실제 로컬 Git worktree의 **`lab/bandit-b307`** 브랜치에서 수행했다. 루트의 별도 `insecure_example.py`에 `return eval(user_input)`이 있는 함수만 추가했으며, 함수를 실행하거나 앱에서 import하지 않았다.
+
+| 단계 | 커밋 | 동일 Bandit 검사 결과 |
+| --- | --- | --- |
+| 위험 fixture 추가 | `3a01e353b00f0f7148d0e3a3f41eeeef0161aeb9` | FAIL: B307, Medium / High confidence, 종료 1 |
+| fixture 제거 | `f33869a222a6953c6017b7a3f87e9226d2aefde2` | PASS: finding 0, 종료 0 |
+
+분석 규칙이나 실패 정책을 바꾸지 않고 파일을 제거해 결과가 달라지는 것을 확인했다. 구현 브랜치·원본 `main`·최종 실습 HEAD에는 위험 파일이 없다. [수정 전](evidence/b307-before.json), [수정 후](evidence/b307-after.json), [실험 메타데이터](evidence/b307-experiment.json), [재현 절차](SECURITY_CI_KO.md#7-b307-탐지--분석--수정--재검증-실험).
+
+이는 로컬 실패·성공 실험이다. GitHub Actions에서 실제 실패·성공 실행을 확인한 것으로 주장하지 않는다.
+
+## 7. GitHub Actions 확인 방법
+
+원격 변경은 승인 전 수행하지 않았다. 이후 사용자가 다음 순서로 확인할 수 있다.
+
+1. `feat/security-ci`의 변경과 이 보고서를 검토하고 `git status`를 확인한다.
+2. Push가 승인되면 `git push -u origin feat/security-ci`를 실행한다.
+3. GitHub에서 `main` 대상 PR을 만든다. 일반 작업 브랜치 Push만으로는 이 workflow의 `push: main` 조건이 충족되지 않으므로 PR 생성이 필요하다.
+4. PR의 **Checks** 또는 [저장소 Actions](https://github.com/taehyeon-git/LayerScope/actions)에서 **Security CI → Functional Tests / SAST / SCA**를 확인한다.
+5. 각 Job 로그와 artifact에서 XML·JSON을 내려받아 종료 원인을 확인한다. 실제 확인한 실행 링크만 README에 추가한다.
+6. 별도 승인을 받아 브랜치 보호 또는 ruleset에서 세 검사를 필수로 설정한다. 워크플로 파일만 추가한다고 병합이 자동 차단되지는 않는다.
+
+B307의 원격 실패·성공도 확인하려면, 사용자가 명시적으로 승인한 격리 실습 PR에서 fixture를 추가한 커밋과 제거한 커밋을 순서대로 검증한다. 위험 파일을 `main`에 병합하지 않는다.
+
+## 8. 남아 있는 한계
+
+- **GitHub Actions와 Ubuntu 실제 설치·실행은 미검증**이다. actionlint는 정적 검증이다.
+- **스카이다이브 화면 검증은 미완료**다. 도구가 현재 브라우저 URL의 허용 여부를 확인하지 못해 컴퓨터 제어를 중단했다. 브라우저 업로드·패킷 선택을 검증했다고 주장하지 않는다.
+- 버전은 고정했지만 배포 파일 해시·OS별 lock·runner 이미지 digest까지 고정하지 않았다. 도구와 데이터베이스가 갱신되면 결과가 달라질 수 있다.
+- Bandit은 Python 코드의 알려진 패턴만, SCA는 알려진 패키지 취약점만 검사한다. JavaScript·HTML·업무 로직·운영체제 전체 보안은 검증하지 않는다.
+- 5 MiB 읽기 제한은 multipart 전체 수신의 자원 제한과 같지 않다. 100개 반환 제한도 CPU 사용량 상한을 보장하지 않는다.
+- 파싱 예외의 넓은 처리는 내부 결함도 400으로 보이게 할 수 있다. HTTP는 단일 TCP 패킷의 평문 첫 줄만 식별한다.
+- TestClient의 폐기 예정 경고는 향후 `httpx2` 전환 검토가 필요하다. 브랜치 보호와 배포 정책은 적용하지 않았다.
+
+## 9. 추가 연구 과제
+
+DAST로 격리된 업로드 API의 오류·요청 제한을 검증하고, 컨테이너 이미지 검사와 CPU·메모리 제한으로 파싱을 격리한다. CycloneDX 등 SBOM으로 직접·전이 의존성 변화를 기록하고, 해시 기반 설치와 Actions SHA 업데이트 검토를 도입한다. 이후 서명·출처 검증, 승인된 artifact만 배포하는 정책, 정기 감사와 자동 업데이트 PR로 확장한다.
+
+## 10. 학습 설명
+
+1. **CI:** 코드 변경마다 같은 시험을 자동으로 치르게 한다. 개발자 PC에서만 성공하던 변경을 합치기 전에 발견할 기회를 만든다.
+2. **기능 테스트와 회귀:** 정상 업로드뿐 아니라 잘못된 파일·크기 경계를 입력해 기대 응답을 확인한다. 이후 수정이 기존 기능을 깨뜨리면 다시 실패한다.
+3. **SAST와 SCA:** SAST는 우리가 작성한 코드의 위험한 사용법을 찾고, SCA는 가져다 쓰는 라이브러리의 알려진 문제를 찾는다. 서로 대신할 수 없다.
+4. **보안 게이트와 최소 권한:** 검사 실패가 Job 실패로 남아야 수정할 동기가 생긴다. 검사에 필요한 읽기 권한만 주면 CI 자격 증명의 영향 범위도 줄일 수 있다.
+5. **재현성과 증거:** 버전 고정은 검사 대상을 설명할 수 있게 하고, 명령·종료 코드·원본 보고서는 주장을 검토할 수 있게 한다. 탐지→분석→수정→같은 검사 재실행이 실제 개선을 보여 준다.
