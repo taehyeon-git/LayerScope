@@ -1,0 +1,7 @@
+{
+  "channel": "chromium-headless-shell",
+  "version": "161.0.8219.4",
+  "headless": true,
+  "chromium_sandbox_enabled": true,
+  "user_browser_profile_used": false
+}

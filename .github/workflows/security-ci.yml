@@ -99,7 +99,7 @@ jobs:
       - name: Install pinned dependencies
         id: install-sca-dependencies
         run: |
-          python -m pip install -r requirements-dev.txt
+          python -m pip install -r requirements-e2e.txt
           python -m pip check
       - name: Audit runtime and transitive dependencies
         # Every known vulnerability fails; unresolved dependency audits fail with --strict.
@@ -129,5 +129,49 @@ jobs:
           path: |
             reports/pip-audit.json
             reports/pip-audit-dev.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  browser-e2e:
+    name: Browser E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # The runner's packaged Chrome has an Ubuntu AppArmor sandbox profile.
+      LAYERSCOPE_E2E_BROWSER_CHANNEL: chrome
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Install pinned browser test dependencies
+        run: |
+          python -m pip install -r requirements-e2e.txt
+          python -m pip check
+      - name: Prepare sandboxed Chrome system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libatomic1
+          python -m playwright install-deps chromium
+          google-chrome --version
+      - name: Run browser E2E tests
+        run: |
+          mkdir -p reports/e2e
+          python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml
+      - name: Print browser E2E report
+        if: ${{ always() && hashFiles('reports/e2e.xml') != '' }}
+        run: cat reports/e2e.xml
+      - name: Upload browser E2E evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-e2e-report
+          path: |
+            reports/e2e.xml
+            reports/e2e/
           if-no-files-found: warn
           retention-days: 7

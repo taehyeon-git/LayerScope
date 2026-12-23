@@ -1,0 +1,25 @@
+{
+  "verified_at_utc": "2026-12-23T18:33:16.478005+00:00",
+  "base_commit": "aaea69ff416129bbf5a6026817c851871ea22667",
+  "scope": "Local Windows default Chromium regression after adding optional CI Chrome channel",
+  "command": "python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml",
+  "exit_code": 0,
+  "passed": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": "10.142",
+  "playwright": "1.66.1",
+  "browser": {
+    "channel": "chromium-headless-shell",
+    "version": "161.0.8219.4",
+    "headless": true,
+    "chromium_sandbox_enabled": true,
+    "user_browser_profile_used": false
+  },
+  "sha256": {
+    "tests/e2e/conftest.py": "e7432786c02ee9ebdd7220b917641b3ddd403acab9db8010e9acf8b9041dc869",
+    "tests/e2e/test_browser.py": "ca557d6e63becddb049dc9f41e96f934caf83373cf9319e4bc225cbab3d25997",
+    ".github/workflows/security-ci.yml": "2f4dff8507cd60b57d086f98259673e08b3a37b576341346973b93a770c6867a"
+  }
+}

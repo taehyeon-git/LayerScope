@@ -1,0 +1,6 @@
+# Browser tests use the same pinned application/test tools as the other jobs.
+-r requirements-dev.txt
+
+# Resolved and verified on CPython 3.14; browser revision follows Playwright.
+playwright==1.66.1
+greenlet==3.5.6

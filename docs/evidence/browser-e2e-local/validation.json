@@ -1,0 +1,55 @@
+{
+  "verified_at_utc": "2026-12-23T18:25:55.927749+00:00",
+  "base_commit": "9cef8fb08539b3fe6971cece5955dbff6b104617",
+  "implementation_branch": "feat/browser-e2e-docs",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "playwright": "1.66.1",
+  "greenlet": "3.5.6",
+  "chromium": "161.0.8219.4",
+  "chromium_sandbox_enabled": true,
+  "real_browser": true,
+  "user_browser_profile_used": false,
+  "functional_tests": {
+    "tests": "30",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.925",
+    "timestamp": "2026-12-24T03:22:24.539036+09:00"
+  },
+  "browser_tests": {
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "5.259",
+    "timestamp": "2026-12-24T03:25:49.221066+09:00"
+  },
+  "e2e_command": "python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml",
+  "e2e_exit_code": 0,
+  "bandit": {
+    "files": 2,
+    "loc": 119,
+    "findings": 0,
+    "errors": 0
+  },
+  "installed_environment_audit": {
+    "packages": 54,
+    "known_vulnerabilities": 0,
+    "skipped": 0,
+    "playwright": "1.66.1",
+    "greenlet": "3.5.6"
+  },
+  "actionlint_exit_code": 0,
+  "github_e2e_run_executed_at_this_snapshot": false,
+  "sha256": {
+    ".github/workflows/security-ci.yml": "e1b8f8d7f4ce9560880aa94ea38cdae0c4b2494eb1d0e2aaec69bc4e3fd0a160",
+    "pytest.ini": "98043a8b24f9b6abd1e9bde5a760ee4f4d8fd84952d346a36877ddf94ad78689",
+    "requirements-e2e.txt": "e0b0cf5469a964b53902b095cb1eabac738ae62d177d485e47def60d00ab8d89",
+    "tests/e2e/conftest.py": "e694917c869f60d29c98cbc5e2f94e01139847e50cd1dd6f7846c59023086f73",
+    "tests/e2e/test_browser.py": "ca557d6e63becddb049dc9f41e96f934caf83373cf9319e4bc225cbab3d25997",
+    "main.py": "0b189e0bb0210c7901b206b92da8330a73259e6a6b0e92be463048ab4639e466",
+    "packet_parser.py": "66dc79808267a735eed87faaee90f74eda1be80c7e5ddb1c9dee3e28670d0f5b"
+  }
+}

@@ -1,13 +1,13 @@
 # LayerScope Secure CI 구현·검증 보고서
 
 검증일: 2026-12-23. 기준 커밋: `79aaa3780a030b0f9d47c2b469a392c35c53e6bc`.
-구현 브랜치: `feat/security-ci`. 실제 실행 증거는 [evidence/](evidence/)에 보관했다.
+최초 구현 브랜치: `feat/security-ci` — [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)로 `main` 병합 완료. 실제 실행 증거는 [evidence/](evidence/)에 보관했다.
 
 ## 1. 구현 요약
 
-기존 LayerScope에 pytest 기능 테스트, Bandit 정적 보안 분석, pip-audit 의존성 감사를 통합했다. GitHub Actions가 `main` Push와 `main` 대상 Pull Request에서 세 검사를 독립적으로 실행하도록 구성했다. 수동 실행 트리거도 제공한다.
+기존 LayerScope에 pytest 기능 테스트, 실제 Chromium 브라우저 E2E, Bandit 정적 보안 분석, pip-audit 의존성 감사를 통합했다. GitHub Actions가 `main` Push와 `main` 대상 Pull Request에서 네 검사를 독립적으로 실행하도록 구성했다. 수동 실행 트리거도 제공한다.
 
-`main.py`, `packet_parser.py`, `templates/`, `static/`의 원본 기능과 UI 코드는 수정하지 않았다. 새 로컬 복제본에서 작업했으므로 다른 작업 폴더의 미커밋 변경은 건드리지 않았다. 사용자 승인 후 원격 브랜치를 Push하고 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)을 생성했으며, 실제 Ubuntu GitHub Actions의 세 Job 성공과 artifact 내용을 확인했다. PR 병합·배포·브랜치 보호 등 저장소 설정 변경은 수행하지 않았다.
+`main.py`, `packet_parser.py`, `templates/`, `static/`의 원본 기능과 UI 코드는 수정하지 않았다. 새 로컬 복제본에서 작업했으므로 다른 작업 폴더의 미커밋 변경은 건드리지 않았다. 사용자 승인 후 원격 브랜치를 Push하고 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)을 생성했으며, 실제 Ubuntu GitHub Actions의 세 Job 성공과 artifact 내용을 확인했다. 추가 승인 후 PR을 `main`에 병합했고 main Push 검사도 모두 통과했다. 배포·브랜치 보호 등 저장소 설정 변경은 수행하지 않았다.
 
 ## 2. 변경 파일
 
@@ -16,11 +16,13 @@
 | `tests/conftest.py` | 함수 단위 TestClient, 메모리 PCAP 및 임시 PCAPNG fixture |
 | `tests/test_api.py` | 메인 페이지·정적 자원·정상 업로드·확장자·빈 파일·크기 경계·파싱 오류 |
 | `tests/test_packet_parser.py` | Ethernet/IPv4/TCP/UDP 필드, HTTP 판별, 처음 100개 제한 |
+| `tests/e2e/` | 실제 Uvicorn 서버와 headless Chromium을 이용한 브라우저 회귀 테스트 |
 | `pytest.ini` | 테스트 디렉터리와 출력 옵션 |
 | `requirements.txt` | 직접 실행 의존성 4개와 전이 의존성을 포함한 16개 버전 고정 |
 | `requirements-dev.txt` | 실행 의존성 참조 및 개발·검사 도구 36개 버전 고정 |
+| `requirements-e2e.txt` | 기본 개발 의존성과 Playwright·greenlet의 고정 버전 |
 | `.bandit` | Windows/POSIX에서 테스트·가상환경·생성물 제외, 보안 규칙 제외 없음 |
-| `.github/workflows/security-ci.yml` | 독립 Job 3개, 최소 권한, Action SHA 고정, 실패 결과 보존 |
+| `.github/workflows/security-ci.yml` | 독립 Job 4개, 최소 권한, Action SHA 고정, 실패 결과 보존 |
 | `.gitignore` | 로컬 pytest 캐시와 생성 보고서 제외 |
 | `README.md` | 기존 내용 유지, DevSecOps Security Pipeline 섹션 추가 |
 | `docs/SECURITY_CI_KO.md` | 한국어 원리·구현·실행·분석·재현·한계 설명 |
@@ -36,19 +38,25 @@ flowchart LR
     C --> D[Functional Tests / pytest]
     C --> E[SAST / Bandit]
     C --> F[SCA / pip-audit runtime + dev]
+    C --> I[Browser E2E / Playwright + Chromium]
     D --> G[PASS / FAIL · 로그 · Artifact]
     E --> G
     F --> G
+    I --> G
     G --> H[분석 → 수정 → 재검증]
 ```
 
 각 Job은 `ubuntu-latest`에서 Python `3.14`를 준비하고 고정 의존성을 설치한 뒤 `pip check`를 실행한다. `contents: read`, `persist-credentials: false`, 20분 제한을 적용했다. 보고서는 실패 후에도 출력·업로드하며 7일 보관한다. 실패한 검사에 `continue-on-error`나 강제 성공 옵션을 적용하지 않았다.
 
+기본 pytest 선택은 API·파서 테스트를 실행하고, 별도 Browser E2E Job이 `python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml`을 실행한다. Browser E2E와 SCA Job은 `requirements-e2e.txt`를 설치하므로 Python 브라우저 도구도 설치 환경 감사에 포함된다. Chromium 실행 파일과 OS 라이브러리의 취약점 검사는 별도 범위다.
+
+Browser E2E의 Windows 기본값은 Playwright Chromium headless shell이고, Ubuntu CI는 runner의 기설치 Google Chrome을 `LAYERSCOPE_E2E_BROWSER_CHANNEL=chrome`으로 선택한다. CI는 `libatomic1` 및 `playwright install-deps chromium`으로 실행 의존성을 준비하며, `google-chrome --version`과 fixture의 `reports/e2e/browser-info.json`으로 실제 브라우저를 기록한다. `chromium_sandbox=True`는 두 선택에서 모두 유지한다.
+
 공식 Actions는 검증한 릴리즈의 전체 SHA로 고정했다: [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [setup-python v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0), [upload-artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2). 프로젝트 Secrets와 `pull_request_target`은 사용하지 않는다.
 
 ## 4. 테스트 결과
 
-로컬 실행 환경은 Windows / CPython **3.14.6**이며 격리된 가상환경을 사용했다. 아래 `python`은 이 가상환경의 Python을 뜻한다. 정확한 시간·종료 코드·검증 파일 SHA256은 [validation.json](evidence/validation.json)에 기록했다. 이 파일의 원격 미실행 표시는 로컬 검증 당시의 기록으로 유지하며, 후속 원격 실행 증거는 별도로 보관한다.
+초기 로컬 실행 환경은 Windows / CPython **3.14.6**이며 격리된 가상환경을 사용했다. 아래 표는 E2E 의존성 추가 전의 기록이며 `python`은 해당 가상환경의 Python을 뜻한다. 정확한 시간·종료 코드·검증 파일 SHA256은 [validation.json](evidence/validation.json)에 기록했다. 이 파일의 원격 미실행 표시는 로컬 검증 당시의 기록으로 유지하며, 후속 원격 실행과 브라우저 E2E 증거는 별도로 보관한다.
 
 | 실제 실행 명령 | 결과 | 증거 |
 | --- | --- | --- |
@@ -76,6 +84,26 @@ HTTP 검증에서는 메인 페이지 200, 정상 합성 PCAP의 두 패킷 분�
 | SCA: installed environment | 51개, 알려진 취약점 0, skip 0; pip 26.3.1·packaging 26.4 포함 | [환경 JSON](evidence/github-actions-run-1/sca-report/pip-audit-dev.json) |
 
 Ubuntu에서는 Windows 전용 marker가 있는 `colorama`를 설치하지 않으므로 Windows 52개와 Ubuntu 51개는 정상적인 환경 차이다. 세 Job의 결과·로그와 artifact를 함께 확인했으며, 단순히 워크플로가 등록된 것만으로 성공했다고 판단하지 않았다. [원격 검증 메타데이터](evidence/github-actions-run-1/verification.json).
+
+### PR #1 병합 및 main Push 검사
+
+PR #1은 2026-12-23 **04:06:17 UTC**에 병합됐다. 머지 커밋 `9cef8fb08539b3fe6971cece5955dbff6b104617`을 대상으로 한 [main Push 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51243774493)에서 **Functional Tests / SAST / SCA 모두 성공**했다. 내려받은 보고서에서 pytest **30개 통과**, Bandit **119 LOC·finding/error 0**, runtime **16개**, 설치 환경 **51개·알려진 취약점/skip 0**을 확인했다. [main 검증 기록](evidence/main-merge/summary.json).
+
+기존 로컬·PR 증거는 당시 상태를 담은 기록으로 유지한다. 따라서 과거 JSON의 `merged: false`를 현재 병합 상태에 맞춰 덮어쓰지 않았다.
+
+### 실제 브라우저 E2E 보완
+
+Playwright **1.66.1** / Chromium headless shell **161.0.8219.4**에서 `python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml`을 실제 실행해 **7개 통과**, 실패·오류·skip **0**을 확인했다. 경고 1건은 기존 Starlette TestClient의 폐기 예정 알림이다. [E2E JUnit](evidence/browser-e2e-local/e2e.xml), [검증 기록](evidence/browser-e2e-local/validation.json).
+
+확인한 시나리오는 초기 화면, PCAP 업로드 후 HTTP/TCP 표시와 UDP 패킷 선택, PCAPNG 업로드, 빈 파일·손상 파일·잘못된 확장자·5 MiB 초과 파일의 오류 표시 및 이전 결과 제거다. 브라우저 파일 입력·Analyze 클릭·실제 API 응답·DOM 표시를 함께 확인했다. [HTTP 화면](evidence/browser-e2e-local/http-packet.png), [UDP 선택 화면](evidence/browser-e2e-local/upload-and-selection.png).
+
+기본 API·파서 테스트도 **30개 통과·E2E 7개 deselected**, Bandit **2파일·119 LOC·finding/error 0**, `pip check`와 actionlint **종료 0**, 확장 설치 환경 SCA **54개·알려진 취약점/skip 0**을 확인했다. [기능 테스트 JUnit](evidence/browser-e2e-local/pytest.xml), [Bandit](evidence/browser-e2e-local/bandit.json), [확장 환경 SCA](evidence/browser-e2e-local/pip-audit-e2e.json). 새 Browser E2E Job은 XML과 스크린샷·실패 trace를 artifact로 보관한다.
+
+### 첫 원격 Browser E2E 실행의 환경 오류와 구성 수정
+
+[PR #2의 첫 CI 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51406776972)에서 기존 Functional Tests·SAST·SCA는 성공했다. Browser E2E는 내려받은 Chromium을 시작하는 단계에서 `No usable sandbox!`로 7개 setup 오류가 발생했다. 실제 앱 시나리오 실행 전의 CI 환경 오류로 분류했으며 실패를 생략하거나 성공 처리하지 않았다. [실패 요약](evidence/browser-ci-environment-failure/summary.json), [시작 로그](evidence/browser-ci-environment-failure/startup.log).
+
+Ubuntu의 AppArmor 정책이 내려받은 바이너리와 기설치 Chrome에 적용하는 차이를 확인하고, CI에서 runner의 기존 Chrome 채널을 선택하도록 수정했다. sandbox 옵션은 `True`로 유지했다. 이 문서의 위 7개 통과 결과는 로컬 Chromium 실행 기록이며, 수정한 Chrome CI의 성공을 대신하지 않는다. 수정 후 원격 결과는 해당 새 실행과 `browser-info.json`을 기준으로 판단한다. [Playwright 채널 설명](https://playwright.dev/python/docs/browsers#google-chrome--microsoft-edge), [Chromium AppArmor 설명](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md).
 
 ## 5. 보안 분석 결과
 
@@ -108,20 +136,22 @@ Bandit 1.9.4는 구문 오류가 있는 파일의 분석에 실패해도 finding
 
 ## 7. GitHub Actions 확인 방법
 
-사용자 승인 후 `feat/security-ci`를 Push하고 `main` 대상 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)을 생성했다. 일반 작업 브랜치 Push만으로는 `push: main` 조건이 충족되지 않으며, 이번 실행은 PR 이벤트로 시작됐다.
+사용자 승인 후 생성한 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)은 병합됐다. PR 단계의 검사는 `pull_request` 이벤트, 병합 후 `main`의 검사는 `push` 이벤트로 실행됐다.
 
-1. PR의 **Checks**에서 **Functional Tests / SAST / SCA** 세 Job을 확인한다.
-2. [검증한 Security CI run](https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323)에서 테스트한 소스 커밋, 각 Job의 성공 상태와 실제 실행 로그를 확인한다.
+1. 새 검증 구성의 PR **Checks**에서 **Functional Tests / Browser E2E / SAST / SCA** 네 Job을 확인한다. PR #1과 위 초기 main 실행은 브라우저 Job 추가 전의 세 Job 이력이다.
+2. [main Push 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51243774493)에서 `event: push`, 브랜치 `main`, 머지 SHA `9cef8fb08539b3fe6971cece5955dbff6b104617`, 각 Job의 성공 상태와 실제 실행 로그를 확인한다. 앞선 [PR 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323)은 별도 이력이다.
 3. 실행 페이지의 artifact **functional-tests-report**, **sast-report**, **sca-report**를 내려받아 XML·JSON의 테스트 수, 분석 범위, 취약점·처리 오류·skip을 확인한다. 보관본은 [github-actions-run-1](evidence/github-actions-run-1/)에 있다.
 4. 이후 PR에 변경을 Push하면 검사가 다시 실행된다. 새 실행은 해당 새 커밋의 결과로 판단하고, 이전 성공 링크를 새 커밋의 성공 증거로 사용하지 않는다.
-5. 별도 승인을 받아 브랜치 보호 또는 ruleset에서 세 검사를 필수로 설정한다. 워크플로 파일만 추가한다고 병합이 자동 차단되지는 않는다.
+5. 별도 승인을 받아 브랜치 보호 또는 ruleset에서 네 검사를 필수로 설정한다. 워크플로 파일만 추가한다고 병합이 자동 차단되지는 않는다.
 
 B307의 원격 실패·성공도 확인하려면, 사용자가 명시적으로 승인한 격리 실습 PR에서 fixture를 추가한 커밋과 제거한 커밋을 순서대로 검증한다. 위험 파일을 `main`에 병합하지 않는다.
 
 ## 8. 남아 있는 한계
 
 - GitHub Actions의 이번 Ubuntu 실행은 검증했지만 다른 Python 버전·운영체제·runner 이미지 전체를 검증한 것은 아니다. actionlint는 별도의 정적 검증이다.
-- **스카이다이브 화면 검증은 미완료**다. 도구가 현재 브라우저 URL의 허용 여부를 확인하지 못해 컴퓨터 제어를 중단했다. 브라우저 업로드·패킷 선택을 검증했다고 주장하지 않는다.
+- 실제 Chromium 브라우저의 위 7개 E2E 흐름을 검증했다. 초기 SkyDive 제어 세션의 URL 허용 여부 확인 실패는 과거 이력으로 유지한다. 네이티브 데스크톱 파일 대화상자, 다른 브라우저 엔진과 모든 화면 크기를 확인한 것은 아니다.
+- Python 도구의 SCA는 Chromium 실행 파일이나 OS 라이브러리 전체의 취약점 검사까지 포함하지 않는다.
+- CI Chrome 버전은 runner 이미지에 포함된 버전을 따르며 별도로 고정하지 않았다. 실제 브라우저 채널·버전·sandbox 설정은 각 실행의 `browser-info.json`에 기록한다.
 - 버전은 고정했지만 배포 파일 해시·OS별 lock·runner 이미지 digest까지 고정하지 않았다. 도구와 데이터베이스가 갱신되면 결과가 달라질 수 있다.
 - Bandit은 Python 코드의 알려진 패턴만, SCA는 알려진 패키지 취약점만 검사한다. JavaScript·HTML·업무 로직·운영체제 전체 보안은 검증하지 않는다.
 - 5 MiB 읽기 제한은 multipart 전체 수신의 자원 제한과 같지 않다. 100개 반환 제한도 CPU 사용량 상한을 보장하지 않는다.
