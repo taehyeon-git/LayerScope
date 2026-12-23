@@ -1,0 +1,7 @@
+[main]	INFO	Found project level .bandit file: .\.bandit
+[main]	INFO	Using command line arg for selected targets
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: C:\Users\taehy\Documents\Codex\2026-12-23\new-chat\outputs\LayerScope\docs\evidence\b307-after.json

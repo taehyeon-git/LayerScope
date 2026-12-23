@@ -1,0 +1,133 @@
+name: Security CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  functional-tests:
+    name: Functional Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Run functional tests
+        run: |
+          mkdir -p reports
+          python -m pytest -q --junitxml=reports/pytest.xml
+      - name: Print test report
+        if: ${{ always() && hashFiles('reports/pytest.xml') != '' }}
+        run: cat reports/pytest.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: functional-tests-report
+          path: reports/pytest.xml
+          if-no-files-found: warn
+          retention-days: 7
+
+  sast:
+    name: SAST
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Scan application with Bandit
+        # Bandit's default includes LOW, MEDIUM and HIGH findings; any finding fails.
+        run: |
+          mkdir -p reports
+          python -m bandit -r . -f json -o reports/bandit.json
+          python -c "import json, sys; from pathlib import Path; errors = json.loads(Path('reports/bandit.json').read_text(encoding='utf-8'))['errors']; print('Bandit scan errors:', errors); sys.exit(bool(errors))"
+      - name: Print SAST report
+        if: ${{ always() && hashFiles('reports/bandit.json') != '' }}
+        run: cat reports/bandit.json
+      - name: Upload SAST report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sast-report
+          path: reports/bandit.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  sca:
+    name: SCA
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Install pinned dependencies
+        id: install-sca-dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Audit runtime and transitive dependencies
+        # Every known vulnerability fails; unresolved dependency audits fail with --strict.
+        run: |
+          mkdir -p reports
+          python -m pip_audit -r requirements.txt --strict --progress-spinner off --aliases on -f json -o reports/pip-audit.json
+      - name: Audit installed runtime and development tooling
+        # Audit the complete installed environment, including pip and packaging.
+        # Collect this result even if the requirements-based runtime audit failed.
+        if: ${{ !cancelled() && steps.install-sca-dependencies.outcome == 'success' }}
+        run: |
+          mkdir -p reports
+          python -m pip_audit --strict --progress-spinner off --aliases on -f json -o reports/pip-audit-dev.json
+      - name: Print SCA report
+        if: always()
+        run: |
+          for report in reports/pip-audit.json reports/pip-audit-dev.json; do
+            if [ -f "$report" ]; then
+              cat "$report"
+            fi
+          done
+      - name: Upload SCA report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sca-report
+          path: |
+            reports/pip-audit.json
+            reports/pip-audit-dev.json
+          if-no-files-found: warn
+          retention-days: 7

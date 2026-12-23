@@ -1,0 +1,142 @@
+{
+  "verified_at_utc": "2026-12-23T03:45:17.918821+00:00",
+  "server": "Uvicorn on loopback 127.0.0.1:8765",
+  "ui_verified": false,
+  "results": [
+    {
+      "request": "GET /",
+      "status": 200
+    },
+    {
+      "request": "POST /api/analyze",
+      "synthetic_file": "smoke.pcap",
+      "status": 200,
+      "expected": 200,
+      "body": {
+        "filename": "smoke.pcap",
+        "count": 2,
+        "packets": [
+          {
+            "number": 1,
+            "summary": "Ether / IP / TCP 192.0.2.10:12345 > 198.51.100.20:8080 PA / Raw",
+            "layers": [
+              {
+                "name": "Link",
+                "protocol": "Ethernet",
+                "pdu": "Frame",
+                "fields": {
+                  "Source MAC": "02:00:00:00:00:01",
+                  "Destination MAC": "02:00:00:00:00:02",
+                  "EtherType": "0x800"
+                }
+              },
+              {
+                "name": "Internet",
+                "protocol": "IPv4",
+                "pdu": "Packet",
+                "fields": {
+                  "Source IP": "192.0.2.10",
+                  "Destination IP": "198.51.100.20",
+                  "TTL": 42,
+                  "Protocol Number": 6
+                }
+              },
+              {
+                "name": "Transport",
+                "protocol": "TCP",
+                "pdu": "Segment",
+                "fields": {
+                  "Source Port": 12345,
+                  "Destination Port": 8080,
+                  "Flags": "PA",
+                  "Sequence": 123,
+                  "Acknowledgment": 456
+                }
+              },
+              {
+                "name": "Application",
+                "protocol": "HTTP",
+                "pdu": "Message (partial)",
+                "fields": {
+                  "Start Line": "GET /demo HTTP/1.1"
+                }
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "summary": "Ether / IP / UDP 192.0.2.10:12000 > 198.51.100.20:12001 / Raw",
+            "layers": [
+              {
+                "name": "Link",
+                "protocol": "Ethernet",
+                "pdu": "Frame",
+                "fields": {
+                  "Source MAC": "02:00:00:00:00:01",
+                  "Destination MAC": "02:00:00:00:00:02",
+                  "EtherType": "0x800"
+                }
+              },
+              {
+                "name": "Internet",
+                "protocol": "IPv4",
+                "pdu": "Packet",
+                "fields": {
+                  "Source IP": "192.0.2.10",
+                  "Destination IP": "198.51.100.20",
+                  "TTL": 42,
+                  "Protocol Number": 17
+                }
+              },
+              {
+                "name": "Transport",
+                "protocol": "UDP",
+                "pdu": "Datagram",
+                "fields": {
+                  "Source Port": 12000,
+                  "Destination Port": 12001
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": "POST /api/analyze",
+      "synthetic_file": "invalid.txt",
+      "status": 400,
+      "expected": 400,
+      "body": {
+        "detail": "PCAP 파일만 업로드할 수 있습니다."
+      }
+    },
+    {
+      "request": "POST /api/analyze",
+      "synthetic_file": "empty.pcap",
+      "status": 400,
+      "expected": 400,
+      "body": {
+        "detail": "파일이 비어 있습니다."
+      }
+    },
+    {
+      "request": "POST /api/analyze",
+      "synthetic_file": "corrupt.pcap",
+      "status": 400,
+      "expected": 400,
+      "body": {
+        "detail": "PCAP 파일을 읽을 수 없습니다."
+      }
+    },
+    {
+      "request": "POST /api/analyze",
+      "synthetic_file": "overlimit.pcap",
+      "status": 413,
+      "expected": 413,
+      "body": {
+        "detail": "파일은 최대 5MB까지 허용됩니다."
+      }
+    }
+  ]
+}

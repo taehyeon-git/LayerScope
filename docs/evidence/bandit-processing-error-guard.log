@@ -1,0 +1,20 @@
+Bandit processing-error regression check
+Recorded at: 2026-12-23T03:52:58.8476731Z
+Fixture: work/bandit-parse-error-probe.py (invalid syntax; outside application repository)
+Command: python -m bandit work/bandit-parse-error-probe.py -f json -o work/bandit-parse-error-probe.json
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: work\bandit-parse-error-probe.json
+
+Bandit exit code: 0
+Command: python -c import json, sys; from pathlib import Path; errors = json.loads(Path('work/bandit-parse-error-probe.json').read_text(encoding='utf-8'))['errors']; print('Bandit scan errors:', errors); sys.exit(bool(errors))
+Bandit scan errors: [{'filename': '.\\work\\bandit-parse-error-probe.py', 'reason': 'syntax error while parsing AST from file'}]
+
+Processing-error guard exit code: 1
+Command: python -c import json, sys; from pathlib import Path; errors = json.loads(Path('outputs/LayerScope/reports/bandit.json').read_text(encoding='utf-8'))['errors']; print('Bandit scan errors:', errors); sys.exit(bool(errors))
+Bandit scan errors: []
+
+Normal report guard exit code: 0
+PASS: raw Bandit exit 0 with a processing error; guard exit 1; clean-report guard exit 0.

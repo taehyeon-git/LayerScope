@@ -1,0 +1,527 @@
+{
+  "run": {
+    "id": 51242281323,
+    "name": "Security CI",
+    "node_id": "WFR_kwLOVqiK0c8AAAAL7kcpaw",
+    "head_branch": "feat/security-ci",
+    "head_sha": "5115dfa4c45403c6a7d8943f77809f748ec4d2d4",
+    "path": ".github/workflows/security-ci.yml",
+    "display_title": "feat: add verified DevSecOps security CI pipeline",
+    "run_number": 1,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 464895400,
+    "check_suite_id": 138449196083,
+    "check_suite_node_id": "CS_kwDOVqiK0c8AAAAgPDcUMw",
+    "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/runs/51242281323",
+    "html_url": "https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/taehyeon-git/LayerScope/pulls/1",
+        "id": 5993162859,
+        "number": 1,
+        "head": {
+          "ref": "feat/security-ci",
+          "sha": "5115dfa4c45403c6a7d8943f77809f748ec4d2d4",
+          "repo": {
+            "id": 1453886161,
+            "url": "https://api.github.com/repos/taehyeon-git/LayerScope",
+            "name": "LayerScope"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "79aaa3780a030b0f9d47c2b469a392c35c53e6bc",
+          "repo": {
+            "id": 1453886161,
+            "url": "https://api.github.com/repos/taehyeon-git/LayerScope",
+            "name": "LayerScope"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-23T03:56:42Z",
+    "updated_at": "2026-12-23T03:57:27Z",
+    "actor": {
+      "login": "taehyeon-git",
+      "id": 235919962,
+      "node_id": "U_kgDODg_aWg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/235919962?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/taehyeon-git",
+      "html_url": "https://github.com/taehyeon-git",
+      "followers_url": "https://api.github.com/users/taehyeon-git/followers",
+      "following_url": "https://api.github.com/users/taehyeon-git/following{/other_user}",
+      "gists_url": "https://api.github.com/users/taehyeon-git/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/taehyeon-git/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/taehyeon-git/subscriptions",
+      "organizations_url": "https://api.github.com/users/taehyeon-git/orgs",
+      "repos_url": "https://api.github.com/users/taehyeon-git/repos",
+      "events_url": "https://api.github.com/users/taehyeon-git/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/taehyeon-git/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-23T03:56:42Z",
+    "triggering_actor": {
+      "login": "taehyeon-git",
+      "id": 235919962,
+      "node_id": "U_kgDODg_aWg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/235919962?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/taehyeon-git",
+      "html_url": "https://github.com/taehyeon-git",
+      "followers_url": "https://api.github.com/users/taehyeon-git/followers",
+      "following_url": "https://api.github.com/users/taehyeon-git/following{/other_user}",
+      "gists_url": "https://api.github.com/users/taehyeon-git/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/taehyeon-git/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/taehyeon-git/subscriptions",
+      "organizations_url": "https://api.github.com/users/taehyeon-git/orgs",
+      "repos_url": "https://api.github.com/users/taehyeon-git/repos",
+      "events_url": "https://api.github.com/users/taehyeon-git/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/taehyeon-git/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/runs/51242281323/jobs",
+    "logs_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/runs/51242281323/logs",
+    "check_suite_url": "https://api.github.com/repos/taehyeon-git/LayerScope/check-suites/138449196083",
+    "artifacts_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/runs/51242281323/artifacts",
+    "cancel_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/runs/51242281323/cancel",
+    "rerun_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/runs/51242281323/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/workflows/464895400",
+    "head_commit": {
+      "id": "5115dfa4c45403c6a7d8943f77809f748ec4d2d4",
+      "tree_id": "96ab4f1366d2266cdb183f484d21ca818a7289ee",
+      "message": "feat: add verified DevSecOps security CI pipeline",
+      "timestamp": "2026-12-23T03:54:25Z",
+      "author": {
+        "name": "Codex",
+        "email": "codex@local.invalid"
+      },
+      "committer": {
+        "name": "Codex",
+        "email": "codex@local.invalid"
+      }
+    },
+    "repository": {
+      "id": 1453886161,
+      "node_id": "R_kgDOVqiK0Q",
+      "name": "LayerScope",
+      "full_name": "taehyeon-git/LayerScope",
+      "private": false,
+      "owner": {
+        "login": "taehyeon-git",
+        "id": 235919962,
+        "node_id": "U_kgDODg_aWg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/235919962?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/taehyeon-git",
+        "html_url": "https://github.com/taehyeon-git",
+        "followers_url": "https://api.github.com/users/taehyeon-git/followers",
+        "following_url": "https://api.github.com/users/taehyeon-git/following{/other_user}",
+        "gists_url": "https://api.github.com/users/taehyeon-git/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/taehyeon-git/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/taehyeon-git/subscriptions",
+        "organizations_url": "https://api.github.com/users/taehyeon-git/orgs",
+        "repos_url": "https://api.github.com/users/taehyeon-git/repos",
+        "events_url": "https://api.github.com/users/taehyeon-git/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/taehyeon-git/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/taehyeon-git/LayerScope",
+      "description": null,
+      "fork": false,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope",
+      "forks_url": "https://api.github.com/repos/taehyeon-git/LayerScope/forks",
+      "keys_url": "https://api.github.com/repos/taehyeon-git/LayerScope/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/taehyeon-git/LayerScope/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/taehyeon-git/LayerScope/teams",
+      "hooks_url": "https://api.github.com/repos/taehyeon-git/LayerScope/hooks",
+      "issue_events_url": "https://api.github.com/repos/taehyeon-git/LayerScope/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/taehyeon-git/LayerScope/events",
+      "assignees_url": "https://api.github.com/repos/taehyeon-git/LayerScope/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/taehyeon-git/LayerScope/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/taehyeon-git/LayerScope/tags",
+      "blobs_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/taehyeon-git/LayerScope/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/taehyeon-git/LayerScope/languages",
+      "stargazers_url": "https://api.github.com/repos/taehyeon-git/LayerScope/stargazers",
+      "contributors_url": "https://api.github.com/repos/taehyeon-git/LayerScope/contributors",
+      "subscribers_url": "https://api.github.com/repos/taehyeon-git/LayerScope/subscribers",
+      "subscription_url": "https://api.github.com/repos/taehyeon-git/LayerScope/subscription",
+      "commits_url": "https://api.github.com/repos/taehyeon-git/LayerScope/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/taehyeon-git/LayerScope/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/taehyeon-git/LayerScope/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/taehyeon-git/LayerScope/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/taehyeon-git/LayerScope/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/taehyeon-git/LayerScope/merges",
+      "archive_url": "https://api.github.com/repos/taehyeon-git/LayerScope/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/taehyeon-git/LayerScope/downloads",
+      "issues_url": "https://api.github.com/repos/taehyeon-git/LayerScope/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/taehyeon-git/LayerScope/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/taehyeon-git/LayerScope/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/taehyeon-git/LayerScope/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/taehyeon-git/LayerScope/labels{/name}",
+      "releases_url": "https://api.github.com/repos/taehyeon-git/LayerScope/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/taehyeon-git/LayerScope/deployments"
+    },
+    "head_repository": {
+      "id": 1453886161,
+      "node_id": "R_kgDOVqiK0Q",
+      "name": "LayerScope",
+      "full_name": "taehyeon-git/LayerScope",
+      "private": false,
+      "owner": {
+        "login": "taehyeon-git",
+        "id": 235919962,
+        "node_id": "U_kgDODg_aWg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/235919962?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/taehyeon-git",
+        "html_url": "https://github.com/taehyeon-git",
+        "followers_url": "https://api.github.com/users/taehyeon-git/followers",
+        "following_url": "https://api.github.com/users/taehyeon-git/following{/other_user}",
+        "gists_url": "https://api.github.com/users/taehyeon-git/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/taehyeon-git/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/taehyeon-git/subscriptions",
+        "organizations_url": "https://api.github.com/users/taehyeon-git/orgs",
+        "repos_url": "https://api.github.com/users/taehyeon-git/repos",
+        "events_url": "https://api.github.com/users/taehyeon-git/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/taehyeon-git/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/taehyeon-git/LayerScope",
+      "description": null,
+      "fork": false,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope",
+      "forks_url": "https://api.github.com/repos/taehyeon-git/LayerScope/forks",
+      "keys_url": "https://api.github.com/repos/taehyeon-git/LayerScope/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/taehyeon-git/LayerScope/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/taehyeon-git/LayerScope/teams",
+      "hooks_url": "https://api.github.com/repos/taehyeon-git/LayerScope/hooks",
+      "issue_events_url": "https://api.github.com/repos/taehyeon-git/LayerScope/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/taehyeon-git/LayerScope/events",
+      "assignees_url": "https://api.github.com/repos/taehyeon-git/LayerScope/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/taehyeon-git/LayerScope/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/taehyeon-git/LayerScope/tags",
+      "blobs_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/taehyeon-git/LayerScope/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/taehyeon-git/LayerScope/languages",
+      "stargazers_url": "https://api.github.com/repos/taehyeon-git/LayerScope/stargazers",
+      "contributors_url": "https://api.github.com/repos/taehyeon-git/LayerScope/contributors",
+      "subscribers_url": "https://api.github.com/repos/taehyeon-git/LayerScope/subscribers",
+      "subscription_url": "https://api.github.com/repos/taehyeon-git/LayerScope/subscription",
+      "commits_url": "https://api.github.com/repos/taehyeon-git/LayerScope/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/taehyeon-git/LayerScope/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/taehyeon-git/LayerScope/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/taehyeon-git/LayerScope/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/taehyeon-git/LayerScope/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/taehyeon-git/LayerScope/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/taehyeon-git/LayerScope/merges",
+      "archive_url": "https://api.github.com/repos/taehyeon-git/LayerScope/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/taehyeon-git/LayerScope/downloads",
+      "issues_url": "https://api.github.com/repos/taehyeon-git/LayerScope/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/taehyeon-git/LayerScope/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/taehyeon-git/LayerScope/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/taehyeon-git/LayerScope/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/taehyeon-git/LayerScope/labels{/name}",
+      "releases_url": "https://api.github.com/repos/taehyeon-git/LayerScope/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/taehyeon-git/LayerScope/deployments"
+    }
+  },
+  "jobs": [
+    {
+      "id": 158281377216,
+      "name": "SCA",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 51242281323,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Audit runtime and transitive dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Audit installed runtime and development tooling",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Print SCA report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Upload SCA report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 158281377657,
+      "name": "SAST",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 51242281323,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Scan application with Bandit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Print SAST report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Upload SAST report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 158281377668,
+      "name": "Functional Tests",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 51242281323,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run functional tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Print test report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Upload test report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17624673470,
+      "name": "sast-report",
+      "size_in_bytes": 375,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/17624673470",
+      "archive_download_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/17624673470/zip",
+      "expired": false,
+      "created_at": "2026-12-23T03:57:07Z",
+      "expires_at": "2026-12-30T03:57:07Z",
+      "updated_at": "2026-12-23T03:57:07Z",
+      "digest": "sha256:bba1a31ee3c34d8c174617ad6180a463641db17f150caebcdb57cf4364efb6ab",
+      "workflow_run": {
+        "id": 51242281323,
+        "repository_id": 1453886161,
+        "head_repository_id": 1453886161,
+        "head_branch": "feat/security-ci",
+        "head_sha": "5115dfa4c45403c6a7d8943f77809f748ec4d2d4"
+      }
+    },
+    {
+      "id": 17624479119,
+      "name": "functional-tests-report",
+      "size_in_bytes": 822,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/17624479119",
+      "archive_download_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/17624479119/zip",
+      "expired": false,
+      "created_at": "2026-12-23T03:57:23Z",
+      "expires_at": "2026-12-30T03:57:22Z",
+      "updated_at": "2026-12-23T03:57:23Z",
+      "digest": "sha256:2a8ceab92998a88f8f678df45210bd766c0ed8730fb3ed9ccf9b15362b5a99d2",
+      "workflow_run": {
+        "id": 51242281323,
+        "repository_id": 1453886161,
+        "head_repository_id": 1453886161,
+        "head_branch": "feat/security-ci",
+        "head_sha": "5115dfa4c45403c6a7d8943f77809f748ec4d2d4"
+      }
+    },
+    {
+      "id": 17624167724,
+      "name": "sca-report",
+      "size_in_bytes": 1171,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/17624167724",
+      "archive_download_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/17624167724/zip",
+      "expired": false,
+      "created_at": "2026-12-23T03:57:12Z",
+      "expires_at": "2026-12-30T03:57:11Z",
+      "updated_at": "2026-12-23T03:57:12Z",
+      "digest": "sha256:23c66a5f3516fb84ea479e628df51c90bdec9c222c8e2378d09a45c4847c4c75",
+      "workflow_run": {
+        "id": 51242281323,
+        "repository_id": 1453886161,
+        "head_repository_id": 1453886161,
+        "head_branch": "feat/security-ci",
+        "head_sha": "5115dfa4c45403c6a7d8943f77809f748ec4d2d4"
+      }
+    }
+  ]
+}
