@@ -1,6 +1,7 @@
 """Real-browser fixtures against a private loopback Uvicorn process."""
 
 from contextlib import suppress
+import json
 import os
 from pathlib import Path
 import re
@@ -76,13 +77,28 @@ def app_url(e2e_artifact_dir):
 
 
 @pytest.fixture(scope="session")
-def browser():
+def browser(e2e_artifact_dir):
     # Import lazily so API/parser-only runs do not require the E2E dependency.
     from playwright.sync_api import sync_playwright
 
+    channel = os.environ.get("LAYERSCOPE_E2E_BROWSER_CHANNEL")
+    if channel not in (None, "chrome"):
+        raise pytest.UsageError("LAYERSCOPE_E2E_BROWSER_CHANNEL must be 'chrome' or unset")
+    options = {"channel": channel} if channel else {}
     with sync_playwright() as playwright:
-        launched = playwright.chromium.launch(headless=True, chromium_sandbox=True)
+        launched = playwright.chromium.launch(
+            headless=True, chromium_sandbox=True, **options,
+        )
         try:
+            (e2e_artifact_dir / "browser-info.json").write_text(
+                json.dumps({
+                    "channel": channel or "chromium-headless-shell",
+                    "version": launched.version,
+                    "headless": True,
+                    "chromium_sandbox_enabled": True,
+                    "user_browser_profile_used": False,
+                }, indent=2) + "\n", encoding="utf-8",
+            )
             yield launched
         finally:
             launched.close()

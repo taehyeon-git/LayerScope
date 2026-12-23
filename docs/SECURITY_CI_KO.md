@@ -129,17 +129,21 @@ Windows PowerShell:
 .\.venv\Scripts\python.exe -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml
 ```
 
-Ubuntu:
+Ubuntu에서 Google Chrome이 이미 설치된 경우:
 
 ```bash
 .venv/bin/python -m pip install -r requirements-e2e.txt
 sudo apt-get update
 sudo apt-get install -y libatomic1
-.venv/bin/python -m playwright install --with-deps --only-shell chromium
+.venv/bin/python -m playwright install-deps chromium
+google-chrome --version
+export LAYERSCOPE_E2E_BROWSER_CHANNEL=chrome
 .venv/bin/python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml
 ```
 
-브라우저와 OS 의존성을 최초로 내려받는 단계에는 인터넷과 OS 패키지 설치 권한이 필요하다. 테스트 자체는 합성 캡처와 loopback 앱만 사용하며 실제 네트워크 캡처나 외부 서버를 사용하지 않는다. 사용자의 Chrome 로그인 프로필을 열지 않고 별도 headless Chromium 컨텍스트를 사용한다.
+Windows의 기본값은 Playwright가 내려받은 Chromium headless shell이다. Ubuntu CI는 runner에 이미 설치된 Google Chrome을 `channel="chrome"`으로 선택한다. 위 Ubuntu 명령도 기설치 Chrome을 전제로 하며 전역 브라우저 설치나 OS 보안 설정 변경 절차를 포함하지 않는다. 두 선택 모두 `chromium_sandbox=True`로 실행하고, `reports/e2e/browser-info.json`에 선택한 채널·실제 버전·sandbox 설정을 남긴다. [Playwright의 Chrome 채널 설명](https://playwright.dev/python/docs/browsers#google-chrome--microsoft-edge)
+
+브라우저 또는 OS 의존성을 최초로 내려받는 단계에는 인터넷과 OS 패키지 설치 권한이 필요하다. 테스트 자체는 합성 캡처와 loopback 앱만 사용하며 실제 네트워크 캡처나 외부 서버를 사용하지 않는다. 사용자의 Chrome 로그인 프로필을 열지 않고 별도의 임시 브라우저 컨텍스트를 사용한다.
 
 SCA Job과 같은 Python 패키지 범위를 감사하려면 `requirements-e2e.txt` 설치 후 `python -m pip_audit --strict --progress-spinner off --aliases on`을 실행한다. pip-audit는 Chromium 실행 파일과 OS 라이브러리까지 감사하는 도구는 아니다.
 
@@ -236,6 +240,12 @@ Playwright **1.66.1**과 Chromium headless shell **161.0.8219.4**를 이용해 �
 
 초기의 SkyDive 제어 세션은 브라우저 URL 허용 범위를 확인할 수 없어 중단됐다. 그 세션의 성공으로 기록을 바꾸지 않았으며, 위 Playwright E2E를 별도 브라우저 검증 증거로 추가했다. 다른 브라우저 엔진, 네이티브 데스크톱 조작, 모든 화면 크기까지 확인한 것은 아니다.
 
+### Ubuntu CI의 브라우저 시작 오류 분석
+
+[PR #2의 첫 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51406776972)에서 Functional Tests·SAST·SCA는 성공했지만 Browser E2E는 시작 단계에서 `No usable sandbox!`로 7개 오류를 기록했다. 앱 동작 검증까지 진입하지 못한 **CI 브라우저 실행 환경 문제**로 분류했다. [실패 요약](evidence/browser-ci-environment-failure/summary.json), [시작 로그](evidence/browser-ci-environment-failure/startup.log).
+
+Ubuntu 23.10 이후의 AppArmor 정책은 내려받은 Chromium 개발 바이너리와 `/opt/google/chrome/chrome`에 설치된 Chrome을 다르게 취급할 수 있다. 이에 CI는 runner의 기설치 Chrome 채널을 사용하도록 바꾸고 브라우저 sandbox 설정은 `True`로 유지했다. 검사 생략이나 성공 강제 대신 실행 환경을 수정한 것이다. 수정 후 성공 여부는 새 실행의 결과와 `browser-info.json`으로 확인한다. [Chromium의 AppArmor 설명](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md)
+
 별도로 Uvicorn을 `127.0.0.1:8765`에 실행한 뒤 실제 HTTP 요청을 보냈다. 메인 페이지 200, 정상 합성 PCAP 200, 잘못된 확장자·0바이트·손상 파일 각각 400, 5 MiB 초과 413을 확인해 **6/6 통과**했다. 이는 로컬 HTTP 서버를 통한 검증이며, 브라우저 렌더링이나 버튼 클릭·파일 선택을 검증한 UI 테스트는 아니다. [HTTP smoke 원본 결과](evidence/http-smoke.json)
 
 ### 실패 원인을 분류하는 방법
@@ -296,6 +306,7 @@ Playwright **1.66.1**과 Chromium headless shell **161.0.8219.4**를 이용해 �
 - 고정한 버전을 유지하더라도 새 취약점이 공개될 수 있다. 자동 업데이트 검토, 정기 감사와 테스트 재실행이 필요하다.
 - 초기 Ubuntu CI와 위 Chromium E2E를 확인했지만 다른 Python·OS·runner 이미지·브라우저 엔진의 모든 조합을 검증하지는 않았다. 브랜치 보호 설정은 적용하지 않았다.
 - Python E2E 도구의 SCA 범위와 Chromium 실행 파일·OS 라이브러리의 취약점 검사는 별개다.
+- CI에서 선택하는 기설치 Chrome 버전은 runner 이미지에 따라 달라진다. Playwright의 Python 버전 고정만으로 Chrome 버전까지 고정되는 것은 아니며, 실제 버전과 sandbox 설정은 각 실행의 `browser-info.json`을 확인한다.
 
 ## 9. 향후 연구 과제
 

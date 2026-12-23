@@ -1,0 +1,17 @@
+{
+  "run_url": "https://github.com/taehyeon-git/LayerScope/actions/runs/51406776972",
+  "head_sha": "aaea69ff416129bbf5a6026817c851871ea22667",
+  "event": "pull_request",
+  "job": "Browser E2E",
+  "job_id": 158840173800,
+  "conclusion": "failure",
+  "other_jobs": {
+    "Functional_Tests": "success",
+    "SAST": "success",
+    "SCA": "success"
+  },
+  "classification": "CI environment: downloaded Chromium sandbox unavailable under Ubuntu runner policy",
+  "observed_error": "No usable sandbox!",
+  "browser_sandbox_requested": true,
+  "tests_not_skipped_or_ignored": true
+}

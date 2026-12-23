@@ -50,6 +50,8 @@ flowchart LR
 
 기본 pytest 선택은 API·파서 테스트를 실행하고, 별도 Browser E2E Job이 `python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml`을 실행한다. Browser E2E와 SCA Job은 `requirements-e2e.txt`를 설치하므로 Python 브라우저 도구도 설치 환경 감사에 포함된다. Chromium 실행 파일과 OS 라이브러리의 취약점 검사는 별도 범위다.
 
+Browser E2E의 Windows 기본값은 Playwright Chromium headless shell이고, Ubuntu CI는 runner의 기설치 Google Chrome을 `LAYERSCOPE_E2E_BROWSER_CHANNEL=chrome`으로 선택한다. CI는 `libatomic1` 및 `playwright install-deps chromium`으로 실행 의존성을 준비하며, `google-chrome --version`과 fixture의 `reports/e2e/browser-info.json`으로 실제 브라우저를 기록한다. `chromium_sandbox=True`는 두 선택에서 모두 유지한다.
+
 공식 Actions는 검증한 릴리즈의 전체 SHA로 고정했다: [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [setup-python v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0), [upload-artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2). 프로젝트 Secrets와 `pull_request_target`은 사용하지 않는다.
 
 ## 4. 테스트 결과
@@ -97,6 +99,12 @@ Playwright **1.66.1** / Chromium headless shell **161.0.8219.4**에서 `python -
 
 기본 API·파서 테스트도 **30개 통과·E2E 7개 deselected**, Bandit **2파일·119 LOC·finding/error 0**, `pip check`와 actionlint **종료 0**, 확장 설치 환경 SCA **54개·알려진 취약점/skip 0**을 확인했다. [기능 테스트 JUnit](evidence/browser-e2e-local/pytest.xml), [Bandit](evidence/browser-e2e-local/bandit.json), [확장 환경 SCA](evidence/browser-e2e-local/pip-audit-e2e.json). 새 Browser E2E Job은 XML과 스크린샷·실패 trace를 artifact로 보관한다.
 
+### 첫 원격 Browser E2E 실행의 환경 오류와 구성 수정
+
+[PR #2의 첫 CI 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51406776972)에서 기존 Functional Tests·SAST·SCA는 성공했다. Browser E2E는 내려받은 Chromium을 시작하는 단계에서 `No usable sandbox!`로 7개 setup 오류가 발생했다. 실제 앱 시나리오 실행 전의 CI 환경 오류로 분류했으며 실패를 생략하거나 성공 처리하지 않았다. [실패 요약](evidence/browser-ci-environment-failure/summary.json), [시작 로그](evidence/browser-ci-environment-failure/startup.log).
+
+Ubuntu의 AppArmor 정책이 내려받은 바이너리와 기설치 Chrome에 적용하는 차이를 확인하고, CI에서 runner의 기존 Chrome 채널을 선택하도록 수정했다. sandbox 옵션은 `True`로 유지했다. 이 문서의 위 7개 통과 결과는 로컬 Chromium 실행 기록이며, 수정한 Chrome CI의 성공을 대신하지 않는다. 수정 후 원격 결과는 해당 새 실행과 `browser-info.json`을 기준으로 판단한다. [Playwright 채널 설명](https://playwright.dev/python/docs/browsers#google-chrome--microsoft-edge), [Chromium AppArmor 설명](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md).
+
 ## 5. 보안 분석 결과
 
 **SAST:** 애플리케이션 두 파일 **119 LOC**를 검사해 finding 0, 처리 오류 0, 규칙 skip 0을 확인했다. 정책은 LOW를 포함한 모든 finding 실패다. 초기 Windows 실행의 B101 51건은 테스트 `assert`가 제외되지 않은 범위 설정 문제였다. [초기 결과](evidence/bandit-initial-exclusion.json)를 보존하고 경로 glob을 수정했으며, 앱 파일이 검사 대상에 남아 있는지 확인했다.
@@ -143,6 +151,7 @@ B307의 원격 실패·성공도 확인하려면, 사용자가 명시적으로 �
 - GitHub Actions의 이번 Ubuntu 실행은 검증했지만 다른 Python 버전·운영체제·runner 이미지 전체를 검증한 것은 아니다. actionlint는 별도의 정적 검증이다.
 - 실제 Chromium 브라우저의 위 7개 E2E 흐름을 검증했다. 초기 SkyDive 제어 세션의 URL 허용 여부 확인 실패는 과거 이력으로 유지한다. 네이티브 데스크톱 파일 대화상자, 다른 브라우저 엔진과 모든 화면 크기를 확인한 것은 아니다.
 - Python 도구의 SCA는 Chromium 실행 파일이나 OS 라이브러리 전체의 취약점 검사까지 포함하지 않는다.
+- CI Chrome 버전은 runner 이미지에 포함된 버전을 따르며 별도로 고정하지 않았다. 실제 브라우저 채널·버전·sandbox 설정은 각 실행의 `browser-info.json`에 기록한다.
 - 버전은 고정했지만 배포 파일 해시·OS별 lock·runner 이미지 digest까지 고정하지 않았다. 도구와 데이터베이스가 갱신되면 결과가 달라질 수 있다.
 - Bandit은 Python 코드의 알려진 패턴만, SCA는 알려진 패키지 취약점만 검사한다. JavaScript·HTML·업무 로직·운영체제 전체 보안은 검증하지 않는다.
 - 5 MiB 읽기 제한은 multipart 전체 수신의 자원 제한과 같지 않다. 100개 반환 제한도 CPU 사용량 상한을 보장하지 않는다.

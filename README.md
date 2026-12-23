@@ -103,8 +103,13 @@ python -m playwright install --only-shell chromium
 python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml
 ```
 
-Ubuntu also needs the browser's OS dependencies; the workflow installs
-`libatomic1` and uses `playwright install --with-deps --only-shell chromium`.
+The Windows/local default uses the Playwright Chromium headless shell. Ubuntu CI
+uses the runner's preinstalled Google Chrome with
+`LAYERSCOPE_E2E_BROWSER_CHANNEL=chrome`; it installs `libatomic1`, runs
+`python -m playwright install-deps chromium`, and records `google-chrome --version`.
+The fixture requests `chromium_sandbox=True` for both browser choices and writes
+the selected channel, actual version and sandbox setting to
+`reports/e2e/browser-info.json`.
 The E2E job uploads `reports/e2e.xml` and `reports/e2e/` as
 `browser-e2e-report`, including failure screenshots and traces. The SCA job
 installs the E2E dependency layer so its installed-environment audit also covers
@@ -165,6 +170,15 @@ See the [local browser verification record](docs/evidence/browser-e2e-local/vali
 [E2E JUnit](docs/evidence/browser-e2e-local/e2e.xml), and
 [upload/packet-selection screenshot](docs/evidence/browser-e2e-local/upload-and-selection.png).
 
+The [first PR #2 CI run](https://github.com/taehyeon-git/LayerScope/actions/runs/51406776972)
+passed Functional Tests, SAST and SCA, but Browser E2E failed during browser startup
+with `No usable sandbox!`. This was a runner environment failure: Ubuntu's
+AppArmor policy distinguishes downloaded Chromium binaries from packaged Chrome.
+The CI configuration now selects the runner's existing Chrome channel while
+keeping Chromium sandboxing enabled. The [failure summary](docs/evidence/browser-ci-environment-failure/summary.json)
+and [startup log](docs/evidence/browser-ci-environment-failure/startup.log) preserve
+the original failure. A subsequent CI run is needed to verify the revised choice.
+
 The isolated `lab/bandit-b307` worktree demonstrated detection and remediation:
 adding an uncalled `eval` fixture produced **B307 / exit 1**; removing it and
 running the same scan produced **exit 0**. The fixture was never connected to
@@ -185,6 +199,8 @@ The earlier SkyDive control session stopped because it could not verify the
 current browser URL's allowed status. The new Playwright tests verify the listed
 flows in headless Chromium; native desktop file dialogs, other browser engines
 and broader UI scenarios are outside that test scope.
+CI Chrome follows the runner image rather than a pinned browser version; each
+run's `browser-info.json` records the browser actually used.
 SAST and SCA do not prove absence of vulnerabilities, and
 these files do not yet lock distribution hashes or runner images. Multipart
 resource limits, parser isolation, JavaScript security checks, DAST, container scanning,
