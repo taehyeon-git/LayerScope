@@ -1,0 +1,68 @@
+{
+  "verified_at_utc": "2026-12-23T04:08:17.860067+00:00",
+  "pr_url": "https://github.com/taehyeon-git/LayerScope/pull/1",
+  "merged": true,
+  "merged_at": "2026-12-23T04:06:17Z",
+  "merge_commit": "9cef8fb08539b3fe6971cece5955dbff6b104617",
+  "branch": "main",
+  "event": "push",
+  "head_sha": "9cef8fb08539b3fe6971cece5955dbff6b104617",
+  "run_url": "https://github.com/taehyeon-git/LayerScope/actions/runs/51243774493",
+  "run_id": 51243774493,
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "SCA",
+      "conclusion": "success"
+    },
+    {
+      "name": "Functional Tests",
+      "conclusion": "success"
+    },
+    {
+      "name": "SAST",
+      "conclusion": "success"
+    }
+  ],
+  "pytest": {
+    "passed": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "bandit": {
+    "files": 2,
+    "loc": 119,
+    "findings": 0,
+    "errors": 0
+  },
+  "sca": {
+    "runtime": {
+      "packages": 16,
+      "known_vulnerabilities": 0,
+      "skipped_packages": 0
+    },
+    "installed_environment": {
+      "packages": 51,
+      "known_vulnerabilities": 0,
+      "skipped_packages": 0
+    }
+  },
+  "artifacts_downloaded_and_parsed": [
+    "functional-tests-report",
+    "sast-report",
+    "sca-report"
+  ],
+  "local_main_synchronized": true,
+  "working_tree_clean": true,
+  "deployed": false,
+  "report_sha256": {
+    "functional-tests-report/pytest.xml": "71f5370ac124fb44854535e888a7993106c744d6587a6fe94e33ba16124518c4",
+    "github-api.json": "051e02795af46d1e9a9d0c92317fd10008a799c8d7c8f4892f047fe93255b4a3",
+    "sast-report/bandit.json": "c9dc7fb87394d069e47aa775f1dab4efa9ad1ed53e982b483f2c1a6a16530583",
+    "sca-report/pip-audit-dev.json": "0411b6f008a31ecf2d233ec90264dccef7dd10fb8ce1d191953ae8d7d135b869",
+    "sca-report/pip-audit.json": "17fc8666250463691f8dc169a6aa12b3a290e408c1aaf6d7de5a9a312d06d518"
+  }
+}
