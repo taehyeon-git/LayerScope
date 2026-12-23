@@ -107,6 +107,19 @@ Actual local results on Windows / CPython 3.14.6:
 - `actionlint` 1.7.12: workflow static validation passed.
 - Real loopback Uvicorn HTTP smoke: **6/6 passed**; this does not verify browser interactions.
 
+Actual Ubuntu 26.04.1 / CPython 3.14.11 GitHub Actions verification also passed for source commit
+[`5115dfa`](https://github.com/taehyeon-git/LayerScope/commit/5115dfa4c45403c6a7d8943f77809f748ec4d2d4)
+in [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1).
+The [verified Security CI run](https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323)
+completed successfully on 2026-12-23: **30 tests passed** with one warning, Bandit reported
+**0 findings / 0 errors**, runtime SCA audited **16 packages**, and the installed
+environment SCA audited **51 packages with 0 vulnerabilities / 0 skipped**.
+The Ubuntu count is one lower than Windows because `colorama` has a Windows-only
+marker. The audit includes pip 26.3.1 and packaging 26.4. Downloaded
+[artifacts and verification metadata](docs/evidence/github-actions-run-1/) preserve
+the observed results. The earlier [local validation record](docs/evidence/validation.json)
+remains a separate historical snapshot.
+
 The isolated `lab/bandit-b307` worktree demonstrated detection and remediation:
 adding an uncalled `eval` fixture produced **B307 / exit 1**; removing it and
 running the same scan produced **exit 0**. The fixture was never connected to
@@ -120,9 +133,10 @@ are in the [Korean implementation report](docs/IMPLEMENTATION_REPORT_KO.md),
 [validation metadata](docs/evidence/validation.json), and
 [B307 evidence](docs/evidence/b307-experiment.json).
 
-**Verification limits:** no remote push, PR, deployment or GitHub Actions run
-was performed, so no successful remote run is claimed. Ubuntu execution remains
-unverified. SkyDive computer control stopped because it could not verify the
+**Verification limits:** the PR remains unmerged, and deployment and branch
+protection changes were not performed. The B307 failure/remediation experiment
+was local; the successful remote run verifies the final pipeline. SkyDive computer
+control stopped because it could not verify the
 current browser URL's allowed status; browser upload and packet selection
 remain unverified. SAST and SCA do not prove absence of vulnerabilities, and
 these files do not yet lock distribution hashes or runner images. Multipart

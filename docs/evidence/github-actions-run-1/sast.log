@@ -1,0 +1,472 @@
+﻿2026-12-23T03:56:51.0255502Z Current runner version: '2.338.2'
+2026-12-23T03:56:51.0280819Z ##[group]Runner Image Provisioner
+2026-12-23T03:56:51.0281706Z Hosted Compute Agent
+2026-12-23T03:56:51.0282291Z Version: 20261207.648
+2026-12-23T03:56:51.0282931Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T03:56:51.0283820Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T03:56:51.0284456Z Worker ID: {55d8f078-a097-4235-8efc-c9f3f1fe1d90}
+2026-12-23T03:56:51.0285091Z Region: centralus
+2026-12-23T03:56:51.0285669Z Cloud: Azure
+2026-12-23T03:56:51.0286245Z ##[endgroup]
+2026-12-23T03:56:51.0288216Z ##[group]Operating System
+2026-12-23T03:56:51.0288802Z Ubuntu
+2026-12-23T03:56:51.0289331Z 26.04.1
+2026-12-23T03:56:51.0289913Z LTS
+2026-12-23T03:56:51.0290392Z ##[endgroup]
+2026-12-23T03:56:51.0290911Z ##[group]Runner Image
+2026-12-23T03:56:51.0291555Z Image: ubuntu-26.04
+2026-12-23T03:56:51.0292087Z Version: 20261214.36.1
+2026-12-23T03:56:51.0293333Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T03:56:51.0294777Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T03:56:51.0295680Z ##[endgroup]
+2026-12-23T03:56:51.0296747Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T03:56:51.0299070Z Contents: read
+2026-12-23T03:56:51.0299619Z Metadata: read
+2026-12-23T03:56:51.0300200Z ##[endgroup]
+2026-12-23T03:56:51.0302106Z Secret source: Actions
+2026-12-23T03:56:51.0302970Z Cache mode: write
+2026-12-23T03:56:51.0303924Z Prepare workflow directory
+2026-12-23T03:56:51.0660709Z Prepare all required actions
+2026-12-23T03:56:51.0729116Z Getting action download info
+2026-12-23T03:56:51.4109994Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T03:56:51.5962112Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-23T03:56:51.6939835Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-23T03:56:51.8444793Z Complete job name: SAST
+2026-12-23T03:56:51.9184075Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T03:56:51.9185050Z with:
+2026-12-23T03:56:51.9185561Z   persist-credentials: false
+2026-12-23T03:56:51.9186148Z   repository: taehyeon-git/LayerScope
+2026-12-23T03:56:51.9190320Z   token: ***
+2026-12-23T03:56:51.9190839Z   ssh-strict: true
+2026-12-23T03:56:51.9191378Z   ssh-user: git
+2026-12-23T03:56:51.9191859Z   clean: true
+2026-12-23T03:56:51.9192361Z   sparse-checkout-cone-mode: true
+2026-12-23T03:56:51.9192962Z   fetch-depth: 1
+2026-12-23T03:56:51.9193461Z   fetch-tags: false
+2026-12-23T03:56:51.9193935Z   show-progress: true
+2026-12-23T03:56:51.9194453Z   lfs: false
+2026-12-23T03:56:51.9194914Z   submodules: false
+2026-12-23T03:56:51.9195405Z   set-safe-directory: true
+2026-12-23T03:56:51.9195984Z   allow-unsafe-pr-checkout: false
+2026-12-23T03:56:51.9196793Z ##[endgroup]
+2026-12-23T03:56:52.0207428Z Syncing repository: taehyeon-git/LayerScope
+2026-12-23T03:56:52.0210754Z ##[group]Getting Git version info
+2026-12-23T03:56:52.0212018Z Working directory is '/home/runner/work/LayerScope/LayerScope'
+2026-12-23T03:56:52.0213589Z [command]/usr/bin/git version
+2026-12-23T03:56:52.0219955Z git version 2.56.1
+2026-12-23T03:56:52.0240134Z ##[endgroup]
+2026-12-23T03:56:52.0248364Z Temporarily overriding HOME='/home/runner/work/_temp/29ccfc57-5cc1-49cd-aae1-2dcbc29b722e' before making global git config changes
+2026-12-23T03:56:52.0250593Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T03:56:52.0252471Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/LayerScope/LayerScope
+2026-12-23T03:56:52.0307841Z Deleting the contents of '/home/runner/work/LayerScope/LayerScope'
+2026-12-23T03:56:52.0310477Z ##[group]Determining repository object format
+2026-12-23T03:56:52.0312491Z ##[endgroup]
+2026-12-23T03:56:52.0313972Z ##[group]Initializing the repository
+2026-12-23T03:56:52.0315208Z [command]/usr/bin/git init /home/runner/work/LayerScope/LayerScope
+2026-12-23T03:56:52.0406415Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T03:56:52.0408282Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T03:56:52.0409459Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T03:56:52.0410436Z hint: call:
+2026-12-23T03:56:52.0410922Z hint:
+2026-12-23T03:56:52.0411666Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T03:56:52.0412397Z hint:
+2026-12-23T03:56:52.0413046Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T03:56:52.0414472Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T03:56:52.0415656Z hint:
+2026-12-23T03:56:52.0416650Z hint: 	git branch -m <name>
+2026-12-23T03:56:52.0417262Z hint:
+2026-12-23T03:56:52.0418245Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T03:56:52.0420018Z Initialized empty Git repository in /home/runner/work/LayerScope/LayerScope/.git/
+2026-12-23T03:56:52.0430702Z [command]/usr/bin/git remote add origin https://github.com/taehyeon-git/LayerScope
+2026-12-23T03:56:52.0478636Z ##[endgroup]
+2026-12-23T03:56:52.0479851Z ##[group]Disabling automatic garbage collection
+2026-12-23T03:56:52.0481008Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T03:56:52.0513434Z ##[endgroup]
+2026-12-23T03:56:52.0515240Z ##[group]Setting up auth
+2026-12-23T03:56:52.0516694Z Removing SSH command configuration
+2026-12-23T03:56:52.0518575Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T03:56:52.0552455Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T03:56:52.1034565Z Removing HTTP extra header
+2026-12-23T03:56:52.1036617Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T03:56:52.1059798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T03:56:52.1294578Z Removing includeIf entries pointing to credentials config files
+2026-12-23T03:56:52.1299008Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T03:56:52.1325218Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T03:56:52.1534133Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T03:56:52.1564438Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/LayerScope/LayerScope/.git.path /home/runner/work/_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config
+2026-12-23T03:56:52.1589436Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/LayerScope/LayerScope/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config
+2026-12-23T03:56:52.1617818Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config
+2026-12-23T03:56:52.1642914Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config
+2026-12-23T03:56:52.1666076Z ##[endgroup]
+2026-12-23T03:56:52.1667137Z ##[group]Fetching the repository
+2026-12-23T03:56:52.1671556Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7493c24a0c84d9cdd7ea7ea587f888a4d7c516e0:refs/remotes/pull/1/merge
+2026-12-23T03:56:52.4762983Z From https://github.com/taehyeon-git/LayerScope
+2026-12-23T03:56:52.4764254Z  * [new ref]         7493c24a0c84d9cdd7ea7ea587f888a4d7c516e0 -> pull/1/merge
+2026-12-23T03:56:52.4767167Z ##[endgroup]
+2026-12-23T03:56:52.4768479Z ##[group]Determining the checkout info
+2026-12-23T03:56:52.4769744Z ##[endgroup]
+2026-12-23T03:56:52.4773254Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T03:56:52.5124753Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T03:56:52.5151302Z ##[group]Checking out the ref
+2026-12-23T03:56:52.5154413Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1/merge
+2026-12-23T03:56:52.5213486Z Note: switching to 'refs/remotes/pull/1/merge'.
+2026-12-23T03:56:52.5214170Z 
+2026-12-23T03:56:52.5214636Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-23T03:56:52.5215696Z changes and commit them, and you can discard any commits you make in this
+2026-12-23T03:56:52.5217019Z state without impacting any branches by switching back to a branch.
+2026-12-23T03:56:52.5218115Z 
+2026-12-23T03:56:52.5218657Z If you want to create a new branch to retain commits you create, you may
+2026-12-23T03:56:52.5219970Z do so (now or later) by using -c with the switch command. Example:
+2026-12-23T03:56:52.5220686Z 
+2026-12-23T03:56:52.5220988Z   git switch -c <new-branch-name>
+2026-12-23T03:56:52.5221451Z 
+2026-12-23T03:56:52.5221761Z Or undo this operation with:
+2026-12-23T03:56:52.5222190Z 
+2026-12-23T03:56:52.5222493Z   git switch -
+2026-12-23T03:56:52.5222796Z 
+2026-12-23T03:56:52.5223211Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-23T03:56:52.5224002Z 
+2026-12-23T03:56:52.5225050Z HEAD is now at 7493c24 Merge 5115dfa4c45403c6a7d8943f77809f748ec4d2d4 into 79aaa3780a030b0f9d47c2b469a392c35c53e6bc
+2026-12-23T03:56:52.5227894Z ##[endgroup]
+2026-12-23T03:56:52.5263049Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T03:56:52.5284029Z 7493c24a0c84d9cdd7ea7ea587f888a4d7c516e0
+2026-12-23T03:56:52.5292231Z ##[group]Removing auth
+2026-12-23T03:56:52.5292859Z Removing SSH command configuration
+2026-12-23T03:56:52.5295283Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T03:56:52.5321935Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T03:56:52.5543768Z Removing HTTP extra header
+2026-12-23T03:56:52.5546917Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T03:56:52.5574470Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T03:56:52.5781448Z Removing includeIf entries pointing to credentials config files
+2026-12-23T03:56:52.5784509Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T03:56:52.5803111Z includeif.gitdir:/home/runner/work/LayerScope/LayerScope/.git.path
+2026-12-23T03:56:52.5804642Z includeif.gitdir:/home/runner/work/LayerScope/LayerScope/.git/worktrees/*.path
+2026-12-23T03:56:52.5805619Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T03:56:52.5806296Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T03:56:52.5810748Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/LayerScope/LayerScope/.git.path
+2026-12-23T03:56:52.5829191Z /home/runner/work/_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config
+2026-12-23T03:56:52.5838594Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/LayerScope/LayerScope/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5bda4f3b\-299c\-4947\-bd39\-1c5bbffa0512\.config
+2026-12-23T03:56:52.5870239Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/LayerScope/LayerScope/.git/worktrees/*.path
+2026-12-23T03:56:52.5888599Z /home/runner/work/_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config
+2026-12-23T03:56:52.5897137Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/LayerScope/LayerScope/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5bda4f3b\-299c\-4947\-bd39\-1c5bbffa0512\.config
+2026-12-23T03:56:52.5956925Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T03:56:52.5975825Z /github/runner_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config
+2026-12-23T03:56:52.5982809Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5bda4f3b\-299c\-4947\-bd39\-1c5bbffa0512\.config
+2026-12-23T03:56:52.6013568Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T03:56:52.6034113Z /github/runner_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config
+2026-12-23T03:56:52.6041742Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5bda4f3b\-299c\-4947\-bd39\-1c5bbffa0512\.config
+2026-12-23T03:56:52.6076942Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T03:56:52.6280886Z Removing credentials config '/home/runner/work/_temp/git-credentials-5bda4f3b-299c-4947-bd39-1c5bbffa0512.config'
+2026-12-23T03:56:52.6289380Z ##[endgroup]
+2026-12-23T03:56:52.6539292Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-23T03:56:52.6540105Z with:
+2026-12-23T03:56:52.6540591Z   python-version: 3.14
+2026-12-23T03:56:52.6541143Z   check-latest: false
+2026-12-23T03:56:52.6544917Z   token: ***
+2026-12-23T03:56:52.6545570Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-23T03:56:52.6546350Z   update-environment: true
+2026-12-23T03:56:52.6546902Z   allow-prereleases: false
+2026-12-23T03:56:52.6547458Z   freethreaded: false
+2026-12-23T03:56:52.6548095Z ##[endgroup]
+2026-12-23T03:56:52.7633786Z ##[group]Installed versions
+2026-12-23T03:56:52.7721512Z Successfully set up CPython (3.14.11)
+2026-12-23T03:56:52.7723127Z ##[endgroup]
+2026-12-23T03:56:52.7864642Z ##[group]Run python -m pip install -r requirements-dev.txt
+2026-12-23T03:56:52.7865570Z [36;1mpython -m pip install -r requirements-dev.txt[0m
+2026-12-23T03:56:52.7866306Z [36;1mpython -m pip check[0m
+2026-12-23T03:56:52.8143879Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T03:56:52.8144792Z env:
+2026-12-23T03:56:52.8145377Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:56:52.8146385Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T03:56:52.8147262Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:56:52.8148387Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:56:52.8149226Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:56:52.8150010Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T03:56:52.8150712Z ##[endgroup]
+2026-12-23T03:56:55.4866518Z Ignoring colorama: markers 'sys_platform == "win32"' don't match your environment
+2026-12-23T03:56:55.6356314Z Collecting fastapi==0.168.4 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 3))
+2026-12-23T03:56:55.6926829Z   Downloading fastapi-0.168.4-py3-none-any.whl.metadata (27 kB)
+2026-12-23T03:56:56.2997777Z Collecting python-multipart==0.0.37 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 4))
+2026-12-23T03:56:56.3103106Z   Downloading python_multipart-0.0.37-py3-none-any.whl.metadata (6.5 kB)
+2026-12-23T03:56:56.5194854Z Collecting scapy==2.8.0 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 5))
+2026-12-23T03:56:56.5302620Z   Downloading scapy-2.8.0-py3-none-any.whl.metadata (5.8 kB)
+2026-12-23T03:56:56.5623586Z Collecting uvicorn==0.58.0 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 6))
+2026-12-23T03:56:56.5728804Z   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-23T03:56:56.5959119Z Collecting annotated-doc==0.0.7 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 9))
+2026-12-23T03:56:56.6060320Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-23T03:56:56.6465796Z Collecting annotated-types==0.8.0 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 10))
+2026-12-23T03:56:56.6565496Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-23T03:56:56.6840150Z Collecting anyio==4.16.0 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 11))
+2026-12-23T03:56:56.6941102Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-23T03:56:56.7197890Z Collecting click==8.5.1 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 12))
+2026-12-23T03:56:56.7297393Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-23T03:56:56.7521267Z Collecting h11==0.16.0 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 13))
+2026-12-23T03:56:56.7624632Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-23T03:56:56.7864310Z Collecting idna==3.22 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 14))
+2026-12-23T03:56:56.7962186Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-23T03:56:56.8240913Z Collecting opentelemetry-api==1.46.2 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 15))
+2026-12-23T03:56:56.8338653Z   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+2026-12-23T03:56:56.9340115Z Collecting pydantic==2.14.4 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 16))
+2026-12-23T03:56:56.9442881Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-23T03:56:57.4929585Z Collecting pydantic-core==2.50.5 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 17))
+2026-12-23T03:56:57.5028326Z   Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-23T03:56:57.5457076Z Collecting starlette==1.11.2 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 18))
+2026-12-23T03:56:57.5557448Z   Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)
+2026-12-23T03:56:57.5818803Z Collecting typing-extensions==4.16.0 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 19))
+2026-12-23T03:56:57.5916078Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-23T03:56:57.6136898Z Collecting typing-inspection==0.4.5 (from -r /home/runner/work/LayerScope/LayerScope/requirements.txt (line 20))
+2026-12-23T03:56:57.6236158Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-23T03:56:57.6503270Z Collecting bandit==1.9.4 (from -r requirements-dev.txt (line 5))
+2026-12-23T03:56:57.6607469Z   Downloading bandit-1.9.4-py3-none-any.whl.metadata (7.1 kB)
+2026-12-23T03:56:57.6878332Z Collecting boolean-py==5.0 (from -r requirements-dev.txt (line 6))
+2026-12-23T03:56:57.6977074Z   Downloading boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-23T03:56:57.7223953Z Collecting cachecontrol==0.15.0 (from -r requirements-dev.txt (line 7))
+2026-12-23T03:56:57.7322229Z   Downloading cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-23T03:56:57.7646163Z Collecting certifi==2026.11.20 (from -r requirements-dev.txt (line 8))
+2026-12-23T03:56:57.7744803Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-23T03:56:57.8874844Z Collecting charset-normalizer==3.5.3 (from -r requirements-dev.txt (line 9))
+2026-12-23T03:56:57.8979879Z   Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-23T03:56:57.9378315Z Collecting cyclonedx-python-lib==11.14.0 (from -r requirements-dev.txt (line 11))
+2026-12-23T03:56:57.9476881Z   Downloading cyclonedx_python_lib-11.14.0-py3-none-any.whl.metadata (6.9 kB)
+2026-12-23T03:56:57.9888545Z Collecting defusedxml==0.7.1 (from -r requirements-dev.txt (line 12))
+2026-12-23T03:56:57.9989106Z   Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+2026-12-23T03:56:58.0323960Z Collecting filelock==4.7.0 (from -r requirements-dev.txt (line 13))
+2026-12-23T03:56:58.0423980Z   Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-23T03:56:58.0670253Z Collecting httpcore==1.0.9 (from -r requirements-dev.txt (line 14))
+2026-12-23T03:56:58.0767766Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-23T03:56:58.1040378Z Collecting httpx==0.29.0 (from -r requirements-dev.txt (line 15))
+2026-12-23T03:56:58.1139347Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-23T03:56:58.1362120Z Collecting iniconfig==2.3.1 (from -r requirements-dev.txt (line 16))
+2026-12-23T03:56:58.1458893Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-23T03:56:58.1848597Z Collecting license-expression==30.4.4 (from -r requirements-dev.txt (line 17))
+2026-12-23T03:56:58.1946818Z   Downloading license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+2026-12-23T03:56:58.2226889Z Collecting markdown-it-py==4.4.0 (from -r requirements-dev.txt (line 18))
+2026-12-23T03:56:58.2327213Z   Downloading markdown_it_py-4.4.0-py3-none-any.whl.metadata (8.1 kB)
+2026-12-23T03:56:58.2760347Z Collecting mdurl==0.1.2 (from -r requirements-dev.txt (line 19))
+2026-12-23T03:56:58.2860002Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-23T03:56:58.3585136Z Collecting msgpack==1.2.4 (from -r requirements-dev.txt (line 20))
+2026-12-23T03:56:58.3689442Z   Downloading msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-23T03:56:58.4089466Z Collecting packageurl-python==0.17.6 (from -r requirements-dev.txt (line 21))
+2026-12-23T03:56:58.4194950Z   Downloading packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+2026-12-23T03:56:58.4477324Z Collecting packaging==26.4 (from -r requirements-dev.txt (line 22))
+2026-12-23T03:56:58.4581014Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-23T03:56:58.4618127Z Requirement already satisfied: pip==26.3.1 in /opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages (from -r requirements-dev.txt (line 23)) (26.3.1)
+2026-12-23T03:56:58.4834709Z Collecting pip-api==0.0.35 (from -r requirements-dev.txt (line 24))
+2026-12-23T03:56:58.4936890Z   Downloading pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+2026-12-23T03:56:58.5314544Z Collecting pip-audit==2.10.1 (from -r requirements-dev.txt (line 25))
+2026-12-23T03:56:58.5419752Z   Downloading pip_audit-2.10.1-py3-none-any.whl.metadata (28 kB)
+2026-12-23T03:56:58.5668381Z Collecting pip-requirements-parser==32.0.1 (from -r requirements-dev.txt (line 26))
+2026-12-23T03:56:58.5767853Z   Downloading pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+2026-12-23T03:56:58.6321089Z Collecting platformdirs==4.16.0 (from -r requirements-dev.txt (line 27))
+2026-12-23T03:56:58.6438939Z   Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)
+2026-12-23T03:56:58.6667021Z Collecting pluggy==1.7.0 (from -r requirements-dev.txt (line 28))
+2026-12-23T03:56:58.6766189Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-23T03:56:58.7012343Z Collecting py-serializable==2.2.0 (from -r requirements-dev.txt (line 29))
+2026-12-23T03:56:58.7113022Z   Downloading py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+2026-12-23T03:56:58.7374796Z Collecting pygments==2.21.1 (from -r requirements-dev.txt (line 30))
+2026-12-23T03:56:58.7474710Z   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+2026-12-23T03:56:58.7781568Z Collecting pyparsing==3.3.4 (from -r requirements-dev.txt (line 31))
+2026-12-23T03:56:58.7882538Z   Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+2026-12-23T03:56:58.8204413Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 32))
+2026-12-23T03:56:58.8306412Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-23T03:56:58.8799281Z Collecting pyyaml==6.0.5 (from -r requirements-dev.txt (line 33))
+2026-12-23T03:56:58.8905633Z   Downloading pyyaml-6.0.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-23T03:56:58.9191348Z Collecting requests==2.34.2 (from -r requirements-dev.txt (line 34))
+2026-12-23T03:56:58.9289971Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-23T03:56:58.9624729Z Collecting rich==15.0.0 (from -r requirements-dev.txt (line 35))
+2026-12-23T03:56:58.9724982Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-12-23T03:56:58.9966536Z Collecting sortedcontainers==2.4.0 (from -r requirements-dev.txt (line 36))
+2026-12-23T03:56:59.0066568Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+2026-12-23T03:56:59.0372282Z Collecting stevedore==5.10.0 (from -r requirements-dev.txt (line 37))
+2026-12-23T03:56:59.0472282Z   Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-23T03:56:59.0948098Z Collecting tomli==2.5.0 (from -r requirements-dev.txt (line 38))
+2026-12-23T03:56:59.1049462Z   Downloading tomli-2.5.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+2026-12-23T03:56:59.1270423Z Collecting tomli-w==1.2.0 (from -r requirements-dev.txt (line 39))
+2026-12-23T03:56:59.1369619Z   Downloading tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)
+2026-12-23T03:56:59.1650242Z Collecting urllib3==2.8.1 (from -r requirements-dev.txt (line 40))
+2026-12-23T03:56:59.1748233Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-23T03:56:59.2403044Z Downloading fastapi-0.168.4-py3-none-any.whl (165 kB)
+2026-12-23T03:56:59.2553899Z Downloading python_multipart-0.0.37-py3-none-any.whl (33 kB)
+2026-12-23T03:56:59.2794739Z Downloading scapy-2.8.0-py3-none-any.whl (2.8 MB)
+2026-12-23T03:56:59.3350470Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 58.2 MB/s  0:00:00
+2026-12-23T03:56:59.3468210Z Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+2026-12-23T03:56:59.3590351Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-23T03:56:59.3705977Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-23T03:56:59.3824982Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-23T03:56:59.3951265Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-23T03:56:59.4076195Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-23T03:56:59.4199440Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-23T03:56:59.4325059Z Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+2026-12-23T03:56:59.4458628Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-23T03:56:59.4617428Z Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-23T03:56:59.4976705Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 60.6 MB/s  0:00:00
+2026-12-23T03:56:59.5079363Z Downloading starlette-1.11.2-py3-none-any.whl (81 kB)
+2026-12-23T03:56:59.5220626Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-23T03:56:59.5350320Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-23T03:56:59.5472095Z Downloading bandit-1.9.4-py3-none-any.whl (134 kB)
+2026-12-23T03:56:59.5599797Z Downloading boolean_py-5.0-py3-none-any.whl (26 kB)
+2026-12-23T03:56:59.5717793Z Downloading cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+2026-12-23T03:56:59.5838864Z Downloading msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (465 kB)
+2026-12-23T03:56:59.5981791Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-23T03:56:59.6110689Z Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-23T03:56:59.6241529Z Downloading cyclonedx_python_lib-11.14.0-py3-none-any.whl (539 kB)
+2026-12-23T03:56:59.6309577Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 540.0/540.0 kB 58.3 MB/s  0:00:00
+2026-12-23T03:56:59.6409650Z Downloading license_expression-30.4.4-py3-none-any.whl (120 kB)
+2026-12-23T03:56:59.6536709Z Downloading packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+2026-12-23T03:56:59.6655483Z Downloading py_serializable-2.2.0-py3-none-any.whl (23 kB)
+2026-12-23T03:56:59.6773030Z Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+2026-12-23T03:56:59.6891154Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+2026-12-23T03:56:59.7184584Z Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+2026-12-23T03:56:59.7308650Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-23T03:56:59.7431430Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-23T03:56:59.7550779Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-23T03:56:59.7675202Z Downloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+2026-12-23T03:56:59.7801411Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-12-23T03:56:59.7918606Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-23T03:56:59.8040199Z Downloading pip_api-0.0.35-py3-none-any.whl (123 kB)
+2026-12-23T03:56:59.8160689Z Downloading pip_audit-2.10.1-py3-none-any.whl (62 kB)
+2026-12-23T03:56:59.8280256Z Downloading pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+2026-12-23T03:56:59.8399009Z Downloading platformdirs-4.16.0-py3-none-any.whl (95 kB)
+2026-12-23T03:56:59.8519240Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-23T03:56:59.8642696Z Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+2026-12-23T03:56:59.8755456Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 108.7 MB/s  0:00:00
+2026-12-23T03:56:59.8857994Z Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+2026-12-23T03:56:59.8983973Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-23T03:56:59.9123336Z Downloading pyyaml-6.0.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (820 kB)
+2026-12-23T03:56:59.9274026Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.5/820.5 kB 42.8 MB/s  0:00:00
+2026-12-23T03:56:59.9372712Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-23T03:56:59.9492642Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-23T03:56:59.9615796Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+2026-12-23T03:56:59.9748911Z Downloading stevedore-5.10.0-py3-none-any.whl (56 kB)
+2026-12-23T03:56:59.9867962Z Downloading tomli-2.5.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (283 kB)
+2026-12-23T03:57:00.0008411Z Downloading tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+2026-12-23T03:57:00.3397395Z Installing collected packages: sortedcontainers, boolean-py, urllib3, typing-extensions, tomli-w, tomli, stevedore, scapy, pyyaml, python-multipart, pyparsing, pygments, pluggy, platformdirs, pip-api, packaging, packageurl-python, msgpack, mdurl, license-expression, iniconfig, idna, h11, filelock, defusedxml, click, charset-normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, pytest, pydantic-core, py-serializable, pip-requirements-parser, opentelemetry-api, markdown-it-py, httpcore, anyio, starlette, rich, pydantic, httpx, cyclonedx-python-lib, cachecontrol, fastapi, bandit, pip-audit
+2026-12-23T03:57:06.1494639Z 
+2026-12-23T03:57:06.1535263Z Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 bandit-1.9.4 boolean-py-5.0 cachecontrol-0.15.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 cyclonedx-python-lib-11.14.0 defusedxml-0.7.1 fastapi-0.168.4 filelock-4.7.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 license-expression-30.4.4 markdown-it-py-4.4.0 mdurl-0.1.2 msgpack-1.2.4 opentelemetry-api-1.46.2 packageurl-python-0.17.6 packaging-26.4 pip-api-0.0.35 pip-audit-2.10.1 pip-requirements-parser-32.0.1 platformdirs-4.16.0 pluggy-1.7.0 py-serializable-2.2.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.1 pyparsing-3.3.4 pytest-9.2.0 python-multipart-0.0.37 pyyaml-6.0.5 requests-2.34.2 rich-15.0.0 scapy-2.8.0 sortedcontainers-2.4.0 starlette-1.11.2 stevedore-5.10.0 tomli-2.5.0 tomli-w-1.2.0 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 uvicorn-0.58.0
+2026-12-23T03:57:06.5085375Z No broken requirements found.
+2026-12-23T03:57:06.5474507Z ##[group]Run mkdir -p reports
+2026-12-23T03:57:06.5474956Z [36;1mmkdir -p reports[0m
+2026-12-23T03:57:06.5475367Z [36;1mpython -m bandit -r . -f json -o reports/bandit.json[0m
+2026-12-23T03:57:06.5476324Z [36;1mpython -c "import json, sys; from pathlib import Path; errors = json.loads(Path('reports/bandit.json').read_text(encoding='utf-8'))['errors']; print('Bandit scan errors:', errors); sys.exit(bool(errors))"[0m
+2026-12-23T03:57:06.5501791Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T03:57:06.5502234Z env:
+2026-12-23T03:57:06.5502642Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.5503178Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T03:57:06.5503681Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.5504428Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.5505036Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.5505509Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T03:57:06.5505952Z ##[endgroup]
+2026-12-23T03:57:06.7452265Z [main]	INFO	Found project level .bandit file: ./.bandit
+2026-12-23T03:57:06.7455069Z [main]	INFO	Using command line arg for selected targets
+2026-12-23T03:57:06.7455881Z [main]	INFO	profile include tests: None
+2026-12-23T03:57:06.7456757Z [main]	INFO	profile exclude tests: None
+2026-12-23T03:57:06.7457445Z [main]	INFO	cli include tests: None
+2026-12-23T03:57:06.7458248Z [main]	INFO	cli exclude tests: None
+2026-12-23T03:57:06.7569864Z [json]	INFO	JSON output written to file: reports/bandit.json
+2026-12-23T03:57:06.8020982Z Bandit scan errors: []
+2026-12-23T03:57:06.8666008Z ##[group]Run cat reports/bandit.json
+2026-12-23T03:57:06.8666407Z [36;1mcat reports/bandit.json[0m
+2026-12-23T03:57:06.8691132Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T03:57:06.8691536Z env:
+2026-12-23T03:57:06.8691903Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.8692416Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T03:57:06.8692967Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.8693725Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.8694164Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.8694627Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T03:57:06.8695043Z ##[endgroup]
+2026-12-23T03:57:06.8761183Z {
+2026-12-23T03:57:06.8761970Z   "errors": [],
+2026-12-23T03:57:06.8762442Z   "generated_at": "2026-12-23T03:57:06Z",
+2026-12-23T03:57:06.8763228Z   "metrics": {
+2026-12-23T03:57:06.8763602Z     "./main.py": {
+2026-12-23T03:57:06.8764071Z       "CONFIDENCE.HIGH": 0,
+2026-12-23T03:57:06.8764501Z       "CONFIDENCE.LOW": 0,
+2026-12-23T03:57:06.8764974Z       "CONFIDENCE.MEDIUM": 0,
+2026-12-23T03:57:06.8765472Z       "CONFIDENCE.UNDEFINED": 0,
+2026-12-23T03:57:06.8766105Z       "SEVERITY.HIGH": 0,
+2026-12-23T03:57:06.8766561Z       "SEVERITY.LOW": 0,
+2026-12-23T03:57:06.8767054Z       "SEVERITY.MEDIUM": 0,
+2026-12-23T03:57:06.8767533Z       "SEVERITY.UNDEFINED": 0,
+2026-12-23T03:57:06.8768135Z       "loc": 36,
+2026-12-23T03:57:06.8768436Z       "nosec": 0,
+2026-12-23T03:57:06.8768726Z       "skipped_tests": 0
+2026-12-23T03:57:06.8769223Z     },
+2026-12-23T03:57:06.8769534Z     "./packet_parser.py": {
+2026-12-23T03:57:06.8769899Z       "CONFIDENCE.HIGH": 0,
+2026-12-23T03:57:06.8770226Z       "CONFIDENCE.LOW": 0,
+2026-12-23T03:57:06.8770541Z       "CONFIDENCE.MEDIUM": 0,
+2026-12-23T03:57:06.8770883Z       "CONFIDENCE.UNDEFINED": 0,
+2026-12-23T03:57:06.8771232Z       "SEVERITY.HIGH": 0,
+2026-12-23T03:57:06.8771517Z       "SEVERITY.LOW": 0,
+2026-12-23T03:57:06.8771846Z       "SEVERITY.MEDIUM": 0,
+2026-12-23T03:57:06.8772158Z       "SEVERITY.UNDEFINED": 0,
+2026-12-23T03:57:06.8772461Z       "loc": 83,
+2026-12-23T03:57:06.8772765Z       "nosec": 0,
+2026-12-23T03:57:06.8773065Z       "skipped_tests": 0
+2026-12-23T03:57:06.8773380Z     },
+2026-12-23T03:57:06.8773637Z     "_totals": {
+2026-12-23T03:57:06.8773922Z       "CONFIDENCE.HIGH": 0,
+2026-12-23T03:57:06.8774255Z       "CONFIDENCE.LOW": 0,
+2026-12-23T03:57:06.8774564Z       "CONFIDENCE.MEDIUM": 0,
+2026-12-23T03:57:06.8774896Z       "CONFIDENCE.UNDEFINED": 0,
+2026-12-23T03:57:06.8775215Z       "SEVERITY.HIGH": 0,
+2026-12-23T03:57:06.8775500Z       "SEVERITY.LOW": 0,
+2026-12-23T03:57:06.8775855Z       "SEVERITY.MEDIUM": 0,
+2026-12-23T03:57:06.8776195Z       "SEVERITY.UNDEFINED": 0,
+2026-12-23T03:57:06.8776507Z       "loc": 119,
+2026-12-23T03:57:06.8776777Z       "nosec": 0,
+2026-12-23T03:57:06.8777039Z       "skipped_tests": 0
+2026-12-23T03:57:06.8777373Z     }
+2026-12-23T03:57:06.8777757Z   },
+2026-12-23T03:57:06.8778128Z   "results": []
+2026-12-23T03:57:06.8778508Z }
+2026-12-23T03:57:06.8844052Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-23T03:57:06.8844607Z with:
+2026-12-23T03:57:06.8844902Z   name: sast-report
+2026-12-23T03:57:06.8845202Z   path: reports/bandit.json
+2026-12-23T03:57:06.8845562Z   if-no-files-found: warn
+2026-12-23T03:57:06.8845908Z   retention-days: 7
+2026-12-23T03:57:06.8846216Z   compression-level: 6
+2026-12-23T03:57:06.8846553Z   overwrite: false
+2026-12-23T03:57:06.8846925Z   include-hidden-files: false
+2026-12-23T03:57:06.8847315Z   archive: true
+2026-12-23T03:57:06.8847826Z env:
+2026-12-23T03:57:06.8848193Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.8848709Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T03:57:06.8849207Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.8849675Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.8850249Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T03:57:06.8850725Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T03:57:06.8851121Z ##[endgroup]
+2026-12-23T03:57:07.0209715Z With the provided path, there will be 1 file uploaded
+2026-12-23T03:57:07.0215757Z Artifact name is valid!
+2026-12-23T03:57:07.0216848Z Root directory input is valid!
+2026-12-23T03:57:07.2988797Z Uploading artifact: sast-report.zip
+2026-12-23T03:57:07.3025766Z Beginning upload of artifact content to blob storage
+2026-12-23T03:57:07.4778526Z Uploaded bytes 375
+2026-12-23T03:57:07.5181731Z Finished uploading artifact content to blob storage!
+2026-12-23T03:57:07.5183068Z SHA256 digest of uploaded artifact is bba1a31ee3c34d8c174617ad6180a463641db17f150caebcdb57cf4364efb6ab
+2026-12-23T03:57:07.5183940Z Finalizing artifact upload
+2026-12-23T03:57:07.9098778Z Artifact sast-report successfully finalized. Artifact ID 17624673470
+2026-12-23T03:57:07.9099979Z Artifact sast-report has been successfully uploaded! Final size is 375 bytes. Artifact ID is 17624673470
+2026-12-23T03:57:07.9101210Z Artifact download URL: https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323/artifacts/17624673470
+2026-12-23T03:57:07.9287046Z Post job cleanup.
+2026-12-23T03:57:08.0628934Z Post job cleanup.
+2026-12-23T03:57:08.1537033Z [command]/usr/bin/git version
+2026-12-23T03:57:08.1605288Z git version 2.56.1
+2026-12-23T03:57:08.1627712Z Temporarily overriding HOME='/home/runner/work/_temp/444b4c39-0f0b-4a0d-ac50-5e84c70ae966' before making global git config changes
+2026-12-23T03:57:08.1629527Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T03:57:08.1633682Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/LayerScope/LayerScope
+2026-12-23T03:57:08.2720510Z Removing SSH command configuration
+2026-12-23T03:57:08.2729392Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T03:57:08.2769773Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T03:57:08.3110017Z Removing HTTP extra header
+2026-12-23T03:57:08.3114954Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T03:57:08.3145449Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T03:57:08.3378223Z Removing includeIf entries pointing to credentials config files
+2026-12-23T03:57:08.3383658Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T03:57:08.3411049Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T03:57:08.3751351Z Cleaning up orphan processes
+

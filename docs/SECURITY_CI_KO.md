@@ -74,7 +74,7 @@ PCAP은 Scapy 패킷을 메모리의 `BytesIO`에 기록해 생성한다. PCAPNG
 
 직접 실행 의존성은 FastAPI `0.168.4`, Uvicorn `0.58.0`, Scapy `2.8.0`, python-multipart `0.0.37`이다. 검증 도구는 pytest `9.2.0`, Bandit `1.9.4`, pip-audit `2.10.1`이다. 버전이 새롭다는 이유만으로 호환성을 가정하지 않고 실제 테스트 결과를 근거로 사용한다.
 
-이 파일들은 버전을 고정하지만 배포 파일의 해시를 고정한 lock 파일은 아니다. 운영체제별 완전한 lock과 Linux 설치 검증도 아직 없다. Python `3.14` 및 `ubuntu-latest`의 패치·이미지는 시간에 따라 달라질 수 있다.
+이 파일들은 버전을 고정하지만 배포 파일의 해시를 고정한 lock 파일은 아니다. 후속 GitHub Actions에서 Ubuntu 설치·실행을 검증했으나 운영체제별 완전한 lock을 제공하는 것은 아니다. Python `3.14` 및 `ubuntu-latest`의 패치·이미지는 시간에 따라 달라질 수 있다.
 
 ## 4. 로컬 설치와 검사 실행
 
@@ -136,11 +136,11 @@ Bandit 1.9.4가 구문 오류를 JSON `errors`에 기록하고도 종료 0을 �
 
 워크플로에는 `contents: read`, 체크아웃의 `persist-credentials: false`, Job별 20분 제한을 적용했다. 공식 `actions/checkout`, `actions/setup-python`, `actions/upload-artifact`를 전체 커밋 SHA로 고정했다. Secrets, `pull_request_target`, `continue-on-error`, Bandit의 `--exit-zero`는 사용하지 않는다.
 
-원격 Push와 PR 생성·병합은 이번 작업에서 수행하지 않았다. 변경을 검토한 후 사용자가 Push와 `main` 대상 PR 생성을 수행하면, 저장소의 **Actions → Security CI**와 PR의 **Checks**에서 세 Job 및 보고서를 확인할 수 있다. 원격 실행 결과 링크는 실제 실행을 확인한 뒤에만 포트폴리오에 추가한다.
+사용자 승인 후 `feat/security-ci`를 Push하고 `main` 대상 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)을 생성했다. [Security CI 실제 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323)에서 세 Job 성공과 보고서 내용을 확인했다. 저장소의 **Actions → Security CI** 또는 PR의 **Checks**에서 결과를 확인할 수 있다. PR 병합·배포·브랜치 보호 설정 변경은 수행하지 않았다.
 
 ## 6. 실제 로컬 검증 결과와 해석
 
-검증 환경은 **Windows / CPython 3.14.6**이다. 날짜·도구 버전·종료 코드는 [검증 메타데이터](evidence/validation.json), 원본 결과는 아래 보고서를 참고한다.
+로컬 검증 환경은 **Windows / CPython 3.14.6**이다. 날짜·도구 버전·종료 코드는 [검증 메타데이터](evidence/validation.json), 원본 결과는 아래 보고서를 참고한다.
 
 | 검사 | 확인한 결과 | 근거 |
 | --- | --- | --- |
@@ -166,7 +166,20 @@ Bandit 결과 0은 적용한 규칙이 해당 앱 소스에서 위험 패턴을 
 
 수정 후 `-r requirements-dev.txt` 방식의 해결 결과와 실제 설치 목록도 대조했다. 감사 JSON에서 `pip`와 `packaging`이 빠져 있는 것을 확인했으므로, 그 결과만으로 두 패키지의 검사를 완료했다고 판단하지 않았다. 최종 개발 도구 검사는 새 격리 환경의 **실제 설치 목록 전체**를 대상으로 실행하도록 변경했다. 이 때문에 위의 두 번째 감사 명령에는 `-r` 옵션이 없다. 누락을 확인한 중간 결과는 [requirements 해결 방식의 수정 후 JSON](evidence/pip-audit-dev-resolver-after.json)으로 보존했다.
 
-GitHub Actions의 실제 Ubuntu 실행은 아직 확인하지 못했다. SkyDive는 브라우저 URL 허용 범위를 확인할 수 없어 UI 제어를 중단했으며, 이를 우회하지 않았다. 따라서 실제 브라우저 업로드·패킷 선택까지 완료했다고 주장하지 않는다. API와 파서의 자동화 검증 결과는 이 UI 검증 상태와 구분한다.
+### GitHub Actions의 실제 Ubuntu 검증
+
+소스 커밋 `5115dfa4c45403c6a7d8943f77809f748ec4d2d4`를 대상으로 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)의 `pull_request` 이벤트가 실행됐다. 원격 환경은 **Ubuntu 26.04.1 / CPython 3.14.11**이다. [Security CI run](https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323)은 2026-12-23 03:56:42–03:57:27 UTC에 기록됐으며 세 Job 모두 성공했다. 내려받은 artifact도 직접 읽어 다음 결과를 확인했다.
+
+| 원격 검사 | 실제 결과 | 다운로드한 증거 |
+| --- | --- | --- |
+| Functional Tests | 30 tests, failure/error/skip 0, 경고 1건 | [JUnit XML](evidence/github-actions-run-1/functional-tests-report/pytest.xml) |
+| SAST | 앱 2파일·119 LOC, finding/error/규칙 skip 0 | [Bandit JSON](evidence/github-actions-run-1/sast-report/bandit.json) |
+| runtime SCA | 패키지 16개, 알려진 취약점 0 | [runtime JSON](evidence/github-actions-run-1/sca-report/pip-audit.json) |
+| 설치 환경 SCA | 패키지 51개, 알려진 취약점·skip 0 | [환경 JSON](evidence/github-actions-run-1/sca-report/pip-audit-dev.json) |
+
+환경 감사에 pip `26.3.1`과 packaging `26.4`가 포함된 것을 확인했다. Ubuntu에는 Windows 전용 marker의 `colorama`가 없으므로 Windows 52개와 Ubuntu 51개의 차이는 감사 누락을 뜻하지 않는다. [원격 검증 메타데이터](evidence/github-actions-run-1/verification.json)를 별도로 보관하며, [기존 validation.json](evidence/validation.json)의 원격 미실행 표시는 앞선 로컬 검증 당시의 기록으로 유지한다. 이후 커밋의 성공 여부는 그 커밋을 대상으로 한 새 실행에서 다시 판단해야 한다.
+
+SkyDive는 브라우저 URL 허용 범위를 확인할 수 없어 UI 제어를 중단했으며, 이를 우회하지 않았다. 따라서 실제 브라우저 업로드·패킷 선택까지 완료했다고 주장하지 않는다. API와 파서의 자동화 검증 결과는 이 UI 검증 상태와 구분한다.
 
 별도로 Uvicorn을 `127.0.0.1:8765`에 실행한 뒤 실제 HTTP 요청을 보냈다. 메인 페이지 200, 정상 합성 PCAP 200, 잘못된 확장자·0바이트·손상 파일 각각 400, 5 MiB 초과 413을 확인해 **6/6 통과**했다. 이는 로컬 HTTP 서버를 통한 검증이며, 브라우저 렌더링이나 버튼 클릭·파일 선택을 검증한 UI 테스트는 아니다. [HTTP smoke 원본 결과](evidence/http-smoke.json)
 
@@ -214,7 +227,7 @@ GitHub Actions의 실제 Ubuntu 실행은 아직 확인하지 못했다. SkyDive
 
 실제 실험은 별도 worktree의 `lab/bandit-b307` 브랜치에서 완료했다. 위험 함수가 있는 커밋 `3a01e353b00f0f7148d0e3a3f41eeeef0161aeb9`에서는 **B307 탐지·종료 코드 1**, 파일을 제거한 커밋 `f33869a222a6953c6017b7a3f87e9226d2aefde2`에서는 **finding 0·종료 코드 0**을 확인했다. 함수는 실행하지 않았고 앱에서 import하지도 않았다. 최종 실습 브랜치의 HEAD와 구현 브랜치에는 해당 위험 파일이 없다.
 
-실제 증거는 [수정 전](evidence/b307-before.json), [수정 후](evidence/b307-after.json), [실험 메타데이터](evidence/b307-experiment.json)에서 확인한다. JSON과 종료 코드를 함께 확인해야 한다. 로컬 실험은 GitHub Actions에서 실패·성공한 실행 이력을 대신하지 않는다.
+실제 증거는 [수정 전](evidence/b307-before.json), [수정 후](evidence/b307-after.json), [실험 메타데이터](evidence/b307-experiment.json)에서 확인한다. JSON과 종료 코드를 함께 확인해야 한다. 후속 GitHub Actions에서는 위험 fixture가 없는 최종 파이프라인의 성공을 확인했다. B307의 로컬 실패→성공 실험을 원격 실험 결과로 해석해서는 안 된다.
 
 ## 8. 보안 자동화의 한계
 
@@ -226,7 +239,7 @@ GitHub Actions의 실제 Ubuntu 실행은 아직 확인하지 못했다. SkyDive
 - SCA는 공개 취약점 데이터의 정확성·갱신 시점과 네트워크 가용성에 의존한다. 악성 패키지 탐지나 코드 실행 시 안전성을 보장하지 않는다.
 - SCA는 실행 의존성과 고정한 개발·CI 도구를 감사한다. Python 설치본, 운영체제, GitHub runner 이미지와 Actions 자체의 전체 구성요소까지 감사한 것은 아니다.
 - 고정한 버전을 유지하더라도 새 취약점이 공개될 수 있다. 자동 업데이트 검토, 정기 감사와 테스트 재실행이 필요하다.
-- 원격 CI, Linux 설치·실행, 브라우저 상호작용 검증과 브랜치 보호 설정은 아직 확인되지 않았다.
+- 이번 Ubuntu CI 실행은 확인했지만 다른 Python·OS·runner 이미지의 모든 조합을 검증하지는 않았다. 브라우저 상호작용 검증과 브랜치 보호 설정은 아직 완료하지 않았다.
 
 ## 9. 향후 연구 과제
 
@@ -237,6 +250,6 @@ GitHub Actions의 실제 Ubuntu 실행은 아직 확인하지 못했다. SkyDive
 | SBOM | 직접·전이 구성요소를 표준 형식으로 기록하고 변경 추적 |
 | 공급망 보안 | 배포 파일 해시, Actions SHA 업데이트 검토, 출처·서명 검증 |
 | 배포 정책 자동화 | 검증한 artifact만 승인 후 배포하고 정책 위반을 차단 |
-| 검증 범위 확대 | Ubuntu 재현, UI 회귀, JavaScript 검사, runner·도구 구성요소 감사 |
+| 검증 범위 확대 | Python·OS 매트릭스, UI 회귀, JavaScript 검사, runner·도구 구성요소 감사 |
 
 현재 결과를 출발점으로 삼아 변경·탐지·판단·수정·재검증의 증거를 지속적으로 남기는 것이 목표다.

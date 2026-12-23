@@ -1,13 +1,13 @@
 # LayerScope Secure CI 구현·검증 보고서
 
 검증일: 2026-12-23. 기준 커밋: `79aaa3780a030b0f9d47c2b469a392c35c53e6bc`.
-로컬 구현 브랜치: `feat/security-ci`. 실제 실행 증거는 [evidence/](evidence/)에 보관했다.
+구현 브랜치: `feat/security-ci`. 실제 실행 증거는 [evidence/](evidence/)에 보관했다.
 
 ## 1. 구현 요약
 
 기존 LayerScope에 pytest 기능 테스트, Bandit 정적 보안 분석, pip-audit 의존성 감사를 통합했다. GitHub Actions가 `main` Push와 `main` 대상 Pull Request에서 세 검사를 독립적으로 실행하도록 구성했다. 수동 실행 트리거도 제공한다.
 
-`main.py`, `packet_parser.py`, `templates/`, `static/`의 원본 기능과 UI 코드는 수정하지 않았다. 새 로컬 복제본에서 작업했으므로 다른 작업 폴더의 미커밋 변경은 건드리지 않았다. 원격 Push·PR 생성·병합·배포·저장소 설정 변경은 수행하지 않았다.
+`main.py`, `packet_parser.py`, `templates/`, `static/`의 원본 기능과 UI 코드는 수정하지 않았다. 새 로컬 복제본에서 작업했으므로 다른 작업 폴더의 미커밋 변경은 건드리지 않았다. 사용자 승인 후 원격 브랜치를 Push하고 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)을 생성했으며, 실제 Ubuntu GitHub Actions의 세 Job 성공과 artifact 내용을 확인했다. PR 병합·배포·브랜치 보호 등 저장소 설정 변경은 수행하지 않았다.
 
 ## 2. 변경 파일
 
@@ -48,7 +48,7 @@ flowchart LR
 
 ## 4. 테스트 결과
 
-실행 환경은 Windows / CPython **3.14.6**이며 격리된 가상환경을 사용했다. 아래 `python`은 이 가상환경의 Python을 뜻한다. 정확한 시간·종료 코드·검증 파일 SHA256은 [validation.json](evidence/validation.json)에 기록했다.
+로컬 실행 환경은 Windows / CPython **3.14.6**이며 격리된 가상환경을 사용했다. 아래 `python`은 이 가상환경의 Python을 뜻한다. 정확한 시간·종료 코드·검증 파일 SHA256은 [validation.json](evidence/validation.json)에 기록했다. 이 파일의 원격 미실행 표시는 로컬 검증 당시의 기록으로 유지하며, 후속 원격 실행 증거는 별도로 보관한다.
 
 | 실제 실행 명령 | 결과 | 증거 |
 | --- | --- | --- |
@@ -64,6 +64,19 @@ HTTP 검증에서는 메인 페이지 200, 정상 합성 PCAP의 두 패킷 분�
 
 자동 테스트는 실제 스니핑·외부 네트워크·관리자 권한 없이 실행된다. 정확히 5 MiB인 크기 경계 테스트에서는 파서를 대체해 크기 검사만 분리했고, 정상·손상 PCAP 검증은 별도 수행했다. Starlette의 `httpx` 폐기 예정 경고 1건은 숨기지 않았으며 테스트 실패나 취약점으로 오분류하지 않았다.
 
+### GitHub Actions 실제 실행
+
+[PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)의 `pull_request` 이벤트로 실행된 [Security CI run](https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323)에서 **Functional Tests / SAST / SCA 모두 성공**했다. 원격 환경은 **Ubuntu 26.04.1 / CPython 3.14.11**이며, 검증한 소스 커밋은 `5115dfa4c45403c6a7d8943f77809f748ec4d2d4`다. 실행은 2026-12-23 **03:56:42–03:57:27 UTC**에 기록됐다.
+
+| 원격 Job | 다운로드한 artifact에서 확인한 결과 | 원본 증거 |
+| --- | --- | --- |
+| Functional Tests | 30 tests, failures 0, errors 0, skipped 0, 경고 1건; JUnit 시간 0.296초 | [JUnit XML](evidence/github-actions-run-1/functional-tests-report/pytest.xml) |
+| SAST | 앱 2파일·119 LOC, findings 0, errors 0, 규칙 skip 0 | [Bandit JSON](evidence/github-actions-run-1/sast-report/bandit.json) |
+| SCA: runtime | 직접·전이 패키지 16개, 알려진 취약점 0 | [runtime JSON](evidence/github-actions-run-1/sca-report/pip-audit.json) |
+| SCA: installed environment | 51개, 알려진 취약점 0, skip 0; pip 26.3.1·packaging 26.4 포함 | [환경 JSON](evidence/github-actions-run-1/sca-report/pip-audit-dev.json) |
+
+Ubuntu에서는 Windows 전용 marker가 있는 `colorama`를 설치하지 않으므로 Windows 52개와 Ubuntu 51개는 정상적인 환경 차이다. 세 Job의 결과·로그와 artifact를 함께 확인했으며, 단순히 워크플로가 등록된 것만으로 성공했다고 판단하지 않았다. [원격 검증 메타데이터](evidence/github-actions-run-1/verification.json).
+
 ## 5. 보안 분석 결과
 
 **SAST:** 애플리케이션 두 파일 **119 LOC**를 검사해 finding 0, 처리 오류 0, 규칙 skip 0을 확인했다. 정책은 LOW를 포함한 모든 finding 실패다. 초기 Windows 실행의 B101 51건은 테스트 `assert`가 제외되지 않은 범위 설정 문제였다. [초기 결과](evidence/bandit-initial-exclusion.json)를 보존하고 경로 glob을 수정했으며, 앱 파일이 검사 대상에 남아 있는지 확인했다.
@@ -76,7 +89,7 @@ Bandit 1.9.4는 구문 오류가 있는 파일의 분석에 실패해도 finding
 
 공식 advisory의 수정 버전은 **26.2.0** 이상이다. pip **26.3.1**로 업데이트하고 고정했다. 악성 패키지 인덱스 URL 처리 조건에서 영향을 주는 개발·공급망 의존성 문제이며 앱 코드 결함이나 오탐으로 처리하지 않았다. [공식 Advisory](https://github.com/advisories/GHSA-qwm4-qh6w-59xr), [pip 변경 기록](https://pip.pypa.io/en/stable/news/).
 
-최종 수정 후 **설치 패키지 52개 전체에서 알려진 취약점 0, skip 0, 종료 0**을 확인했다. pip `26.3.1`과 packaging `26.4`도 실제 감사 목록에 포함됐다. requirements의 활성 버전 고정 52개, 설치된 배포 패키지 52개, 감사한 52개의 이름·버전이 모두 일치한다. [개발 의존성 JSON](evidence/pip-audit-dev.json), [명령 종료 코드와 대상 대조](evidence/validation.json).
+최종 수정 후 **Windows 로컬 설치 패키지 52개 전체에서 알려진 취약점 0, skip 0, 종료 0**을 확인했다. pip `26.3.1`과 packaging `26.4`도 실제 감사 목록에 포함됐다. 로컬 requirements의 활성 버전 고정 52개, 설치된 배포 패키지 52개, 감사한 52개의 이름·버전이 모두 일치한다. 후속 Ubuntu CI에서도 Windows 전용 패키지를 제외한 51개의 감사가 통과했다. [로컬 개발 의존성 JSON](evidence/pip-audit-dev.json), [로컬 명령 종료 코드와 대상 대조](evidence/validation.json), [원격 환경 감사](evidence/github-actions-run-1/sca-report/pip-audit-dev.json).
 
 범위 검증 중 requirements 기반 수정 후 보고서에는 pip와 packaging이 빠진 50개만 기록된 것을 확인했다. [해당 보고서](evidence/pip-audit-dev-resolver-after.json)를 보존하고, 개발 도구 감사는 **격리 환경에 실제 설치된 전체 패키지**를 검사하도록 변경했다. 실행 의존성의 `-r requirements.txt` 감사는 전이 의존성 해결을 유지한다. CI에도 이 두 감사 방식을 적용했다. 취약점 ID 예외, `--no-deps`, 보안 검사 성공 강제 옵션은 적용하지 않았다.
 
@@ -91,24 +104,23 @@ Bandit 1.9.4는 구문 오류가 있는 파일의 분석에 실패해도 finding
 
 분석 규칙이나 실패 정책을 바꾸지 않고 파일을 제거해 결과가 달라지는 것을 확인했다. 구현 브랜치·원본 `main`·최종 실습 HEAD에는 위험 파일이 없다. [수정 전](evidence/b307-before.json), [수정 후](evidence/b307-after.json), [실험 메타데이터](evidence/b307-experiment.json), [재현 절차](SECURITY_CI_KO.md#7-b307-탐지--분석--수정--재검증-실험).
 
-이는 로컬 실패·성공 실험이다. GitHub Actions에서 실제 실패·성공 실행을 확인한 것으로 주장하지 않는다.
+이는 로컬 실패·성공 실험이다. 후속 GitHub Actions에서는 위험 fixture가 없는 최종 파이프라인의 성공을 확인했으며, B307의 원격 실패→성공 실험까지 수행한 것으로 주장하지 않는다.
 
 ## 7. GitHub Actions 확인 방법
 
-원격 변경은 승인 전 수행하지 않았다. 이후 사용자가 다음 순서로 확인할 수 있다.
+사용자 승인 후 `feat/security-ci`를 Push하고 `main` 대상 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)을 생성했다. 일반 작업 브랜치 Push만으로는 `push: main` 조건이 충족되지 않으며, 이번 실행은 PR 이벤트로 시작됐다.
 
-1. `feat/security-ci`의 변경과 이 보고서를 검토하고 `git status`를 확인한다.
-2. Push가 승인되면 `git push -u origin feat/security-ci`를 실행한다.
-3. GitHub에서 `main` 대상 PR을 만든다. 일반 작업 브랜치 Push만으로는 이 workflow의 `push: main` 조건이 충족되지 않으므로 PR 생성이 필요하다.
-4. PR의 **Checks** 또는 [저장소 Actions](https://github.com/taehyeon-git/LayerScope/actions)에서 **Security CI → Functional Tests / SAST / SCA**를 확인한다.
-5. 각 Job 로그와 artifact에서 XML·JSON을 내려받아 종료 원인을 확인한다. 실제 확인한 실행 링크만 README에 추가한다.
-6. 별도 승인을 받아 브랜치 보호 또는 ruleset에서 세 검사를 필수로 설정한다. 워크플로 파일만 추가한다고 병합이 자동 차단되지는 않는다.
+1. PR의 **Checks**에서 **Functional Tests / SAST / SCA** 세 Job을 확인한다.
+2. [검증한 Security CI run](https://github.com/taehyeon-git/LayerScope/actions/runs/51242281323)에서 테스트한 소스 커밋, 각 Job의 성공 상태와 실제 실행 로그를 확인한다.
+3. 실행 페이지의 artifact **functional-tests-report**, **sast-report**, **sca-report**를 내려받아 XML·JSON의 테스트 수, 분석 범위, 취약점·처리 오류·skip을 확인한다. 보관본은 [github-actions-run-1](evidence/github-actions-run-1/)에 있다.
+4. 이후 PR에 변경을 Push하면 검사가 다시 실행된다. 새 실행은 해당 새 커밋의 결과로 판단하고, 이전 성공 링크를 새 커밋의 성공 증거로 사용하지 않는다.
+5. 별도 승인을 받아 브랜치 보호 또는 ruleset에서 세 검사를 필수로 설정한다. 워크플로 파일만 추가한다고 병합이 자동 차단되지는 않는다.
 
 B307의 원격 실패·성공도 확인하려면, 사용자가 명시적으로 승인한 격리 실습 PR에서 fixture를 추가한 커밋과 제거한 커밋을 순서대로 검증한다. 위험 파일을 `main`에 병합하지 않는다.
 
 ## 8. 남아 있는 한계
 
-- **GitHub Actions와 Ubuntu 실제 설치·실행은 미검증**이다. actionlint는 정적 검증이다.
+- GitHub Actions의 이번 Ubuntu 실행은 검증했지만 다른 Python 버전·운영체제·runner 이미지 전체를 검증한 것은 아니다. actionlint는 별도의 정적 검증이다.
 - **스카이다이브 화면 검증은 미완료**다. 도구가 현재 브라우저 URL의 허용 여부를 확인하지 못해 컴퓨터 제어를 중단했다. 브라우저 업로드·패킷 선택을 검증했다고 주장하지 않는다.
 - 버전은 고정했지만 배포 파일 해시·OS별 lock·runner 이미지 digest까지 고정하지 않았다. 도구와 데이터베이스가 갱신되면 결과가 달라질 수 있다.
 - Bandit은 Python 코드의 알려진 패턴만, SCA는 알려진 패키지 취약점만 검사한다. JavaScript·HTML·업무 로직·운영체제 전체 보안은 검증하지 않는다.
