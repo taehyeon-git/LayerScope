@@ -1,0 +1,105 @@
+{
+  "verified_at_utc": "2026-12-30T02:49:02.126874+00:00",
+  "run_url": "https://github.com/taehyeon-git/LayerScope/actions/runs/52665481081",
+  "run_id": 52665481081,
+  "event": "pull_request",
+  "head_sha": "dff895c66bfd87e10fbe07607551434e6523c2e7",
+  "conclusion": "success",
+  "jobs": {
+    "SBOM": "success",
+    "Functional Tests": "success",
+    "SCA": "success",
+    "SAST": "success"
+  },
+  "pytest": {
+    "tests": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser_e2e": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "channel": "chrome",
+    "version": "159.0.8154.58",
+    "headless": true,
+    "chromium_sandbox_enabled": true,
+    "user_browser_profile_used": false
+  },
+  "bandit": {
+    "source_files": 4,
+    "loc": 378,
+    "findings": 0,
+    "errors": 0
+  },
+  "runtime_audit": {
+    "packages": 16,
+    "known_vulnerabilities": 0,
+    "skipped": 0
+  },
+  "installed_environment_audit": {
+    "packages": 74,
+    "known_vulnerabilities": 0,
+    "skipped": 0
+  },
+  "sbom": {
+    "components": 16,
+    "installed_runtime_packages_checked": 16,
+    "active_dependency_requirements_checked": 19,
+    "strict_schema_valid": true,
+    "reproducibility_ci_step": "success",
+    "sha256": "dc6c9d2276e2a6aa76f8ad38829be58374a769716cd0e571d678e60b64b651c4",
+    "byte_identical_to_windows_local": false,
+    "downloaded_artifact_revalidated_locally": true,
+    "json_semantically_equal_to_windows_local": true,
+    "line_endings_only_difference_to_windows_local": true
+  },
+  "artifacts": {
+    "sast-report": {
+      "id": 18205905623,
+      "digest": "sha256:d96808c26c4bfe83549d68b2d3277bc871d7cdd1bb5667f26a4d77ed521f68c3",
+      "expires_at": "2027-01-06T02:46:26Z"
+    },
+    "runtime-sbom": {
+      "id": 18205757256,
+      "digest": "sha256:4c572e3d9f8a8bc142c8f6833ff3324c87cac7bf8101506ef66d45df50a05d46",
+      "expires_at": "2027-01-06T02:46:33Z"
+    },
+    "sca-report": {
+      "id": 18205422018,
+      "digest": "sha256:2870ebeb62ee05c7f86e9c1ceee3df2bf0c01c4e17f27d93a2cc2819204c5d25",
+      "expires_at": "2027-01-06T02:46:36Z"
+    },
+    "browser-e2e-report": {
+      "id": 18204179083,
+      "digest": "sha256:c400b175d85ba41fe4e6936f87fcfbe4cc6674a29e5b201458325f7bfb698497",
+      "expires_at": "2027-01-06T02:46:44Z"
+    },
+    "functional-tests-report": {
+      "id": 18203729834,
+      "digest": "sha256:e19cb71e5b351f6ba4e470b523f8e5bd36b114a212dba8b3877edcfc8a8017e9",
+      "expires_at": "2027-01-06T02:46:43Z"
+    }
+  },
+  "runtime_sbom_artifact_required_files_verified": [
+    "sbom-requirements.txt",
+    "sbom-schema-validation.json",
+    "sbom-validation.json",
+    "sbom.cdx.json"
+  ],
+  "environment": {
+    "source": "GitHub Actions SBOM job log",
+    "job_id": 162983899896,
+    "job_url": "https://github.com/taehyeon-git/LayerScope/actions/runs/52665481081/job/162983899896",
+    "python": "3.14.11",
+    "runner_image": "ubuntu-26.04",
+    "observed_log_lines": [
+      "2026-12-30T02:46:11.5940787Z Image: ubuntu-26.04",
+      "2026-12-30T02:46:13.2485500Z Successfully set up CPython (3.14.11)"
+    ]
+  }
+}

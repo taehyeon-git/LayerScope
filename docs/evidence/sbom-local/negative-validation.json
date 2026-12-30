@@ -1,0 +1,25 @@
+{
+  "purpose": "Expected rejection of intentionally altered copies; original SBOM unchanged",
+  "cases": [
+    {
+      "command": "python scripts/validate_sbom.py --requirements requirements.txt --sbom C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\work\\sbom-negative\\wrong-version.cdx.json --summary C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\outputs\\LayerScope\\docs\\evidence\\sbom-local\\wrong-version-validation.json --check-installed",
+      "expected_exit_code": 1,
+      "exit_code": 1
+    },
+    {
+      "command": "python scripts/validate_sbom.py --requirements C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\work\\sbom-negative\\requirements-missing-h11.txt --sbom C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\work\\sbom-negative\\missing-transitive.cdx.json --summary C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\outputs\\LayerScope\\docs\\evidence\\sbom-local\\missing-transitive-validation.json --check-installed",
+      "expected_exit_code": 1,
+      "exit_code": 1
+    },
+    {
+      "command": "python scripts/validate_sbom_schema.py C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\work\\sbom-negative\\unknown-field.cdx.json --summary C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\outputs\\LayerScope\\docs\\evidence\\sbom-local\\invalid-schema-validation.json",
+      "expected_exit_code": 1,
+      "exit_code": 1
+    },
+    {
+      "command": "python scripts/validate_sbom.py --requirements requirements.txt --sbom C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\work\\sbom-negative\\hidden-root-package.cdx.json --summary C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\outputs\\LayerScope\\docs\\evidence\\sbom-local\\hidden-root-validation.json --check-installed",
+      "expected_exit_code": 1,
+      "exit_code": 1
+    }
+  ]
+}

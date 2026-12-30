@@ -1,0 +1,109 @@
+{
+  "valid": true,
+  "validation_scope": "inventory accuracy; official CycloneDX schema validation is a separate gate",
+  "bom_format": "CycloneDX",
+  "spec_version": "1.6",
+  "requirements_count": 16,
+  "component_count": 16,
+  "installed_check_requested": true,
+  "components": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "bom-ref": "requirements-L9"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "bom-ref": "requirements-L10"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "bom-ref": "requirements-L11"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
+      "bom-ref": "requirements-L12"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.168.4",
+      "purl": "pkg:pypi/fastapi@0.168.4",
+      "bom-ref": "requirements-L3"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "bom-ref": "requirements-L13"
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "purl": "pkg:pypi/idna@3.22",
+      "bom-ref": "requirements-L14"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.2",
+      "bom-ref": "requirements-L15"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "bom-ref": "requirements-L16"
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "bom-ref": "requirements-L17"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.37",
+      "purl": "pkg:pypi/python-multipart@0.0.37",
+      "bom-ref": "requirements-L4"
+    },
+    {
+      "name": "scapy",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/scapy@2.8.0",
+      "bom-ref": "requirements-L5"
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2",
+      "purl": "pkg:pypi/starlette@1.11.2",
+      "bom-ref": "requirements-L18"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "bom-ref": "requirements-L19"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "bom-ref": "requirements-L20"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "purl": "pkg:pypi/uvicorn@0.58.0",
+      "bom-ref": "requirements-L6"
+    }
+  ],
+  "installed_runtime_packages_checked": 16,
+  "active_dependency_requirements_checked": 19
+}

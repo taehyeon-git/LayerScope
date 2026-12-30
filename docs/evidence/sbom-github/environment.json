@@ -1,0 +1,11 @@
+{
+  "source": "GitHub Actions SBOM job log",
+  "job_id": 162983899896,
+  "job_url": "https://github.com/taehyeon-git/LayerScope/actions/runs/52665481081/job/162983899896",
+  "python": "3.14.11",
+  "runner_image": "ubuntu-26.04",
+  "observed_log_lines": [
+    "2026-12-30T02:46:11.5940787Z Image: ubuntu-26.04",
+    "2026-12-30T02:46:13.2485500Z Successfully set up CPython (3.14.11)"
+  ]
+}

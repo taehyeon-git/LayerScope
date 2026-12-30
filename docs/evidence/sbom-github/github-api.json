@@ -1,0 +1,436 @@
+{
+  "run": {
+    "id": 52665481081,
+    "html_url": "https://github.com/taehyeon-git/LayerScope/actions/runs/52665481081",
+    "head_sha": "dff895c66bfd87e10fbe07607551434e6523c2e7",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 7,
+    "run_attempt": 1,
+    "created_at": "2026-12-30T02:46:04Z",
+    "updated_at": "2026-12-30T02:46:48Z",
+    "head_branch": "feat/cyclonedx-sbom"
+  },
+  "jobs": [
+    {
+      "id": 162983899896,
+      "name": "SBOM",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52665481081,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned SBOM toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Generate CycloneDX runtime SBOM",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Validate strict schema and exact runtime inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify reproducible generation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Print SBOM validation reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Upload runtime SBOM and validation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 162983900325,
+      "name": "Functional Tests",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52665481081,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run API, parser and SBOM validator tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare sandboxed Chrome system dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run browser E2E tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Print test report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Print browser E2E report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Upload test report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Upload browser E2E evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 162983900347,
+      "name": "SCA",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52665481081,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Audit runtime and transitive dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Audit installed runtime and development tooling",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Print SCA report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Upload SCA report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 162983900384,
+      "name": "SAST",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52665481081,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Scan application with Bandit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Print SAST report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Upload SAST report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18205905623,
+      "name": "sast-report",
+      "size_in_bytes": 408,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18205905623",
+      "archive_download_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18205905623/zip",
+      "expired": false,
+      "created_at": "2026-12-30T02:46:26Z",
+      "expires_at": "2027-01-06T02:46:26Z",
+      "updated_at": "2026-12-30T02:46:26Z",
+      "digest": "sha256:d96808c26c4bfe83549d68b2d3277bc871d7cdd1bb5667f26a4d77ed521f68c3",
+      "workflow_run": {
+        "id": 52665481081,
+        "repository_id": 1453886161,
+        "head_repository_id": 1453886161,
+        "head_branch": "feat/cyclonedx-sbom",
+        "head_sha": "dff895c66bfd87e10fbe07607551434e6523c2e7"
+      }
+    },
+    {
+      "id": 18205757256,
+      "name": "runtime-sbom",
+      "size_in_bytes": 3001,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18205757256",
+      "archive_download_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18205757256/zip",
+      "expired": false,
+      "created_at": "2026-12-30T02:46:34Z",
+      "expires_at": "2027-01-06T02:46:33Z",
+      "updated_at": "2026-12-30T02:46:34Z",
+      "digest": "sha256:4c572e3d9f8a8bc142c8f6833ff3324c87cac7bf8101506ef66d45df50a05d46",
+      "workflow_run": {
+        "id": 52665481081,
+        "repository_id": 1453886161,
+        "head_repository_id": 1453886161,
+        "head_branch": "feat/cyclonedx-sbom",
+        "head_sha": "dff895c66bfd87e10fbe07607551434e6523c2e7"
+      }
+    },
+    {
+      "id": 18205422018,
+      "name": "sca-report",
+      "size_in_bytes": 1412,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18205422018",
+      "archive_download_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18205422018/zip",
+      "expired": false,
+      "created_at": "2026-12-30T02:46:37Z",
+      "expires_at": "2027-01-06T02:46:36Z",
+      "updated_at": "2026-12-30T02:46:37Z",
+      "digest": "sha256:2870ebeb62ee05c7f86e9c1ceee3df2bf0c01c4e17f27d93a2cc2819204c5d25",
+      "workflow_run": {
+        "id": 52665481081,
+        "repository_id": 1453886161,
+        "head_repository_id": 1453886161,
+        "head_branch": "feat/cyclonedx-sbom",
+        "head_sha": "dff895c66bfd87e10fbe07607551434e6523c2e7"
+      }
+    },
+    {
+      "id": 18204179083,
+      "name": "browser-e2e-report",
+      "size_in_bytes": 160478,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18204179083",
+      "archive_download_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18204179083/zip",
+      "expired": false,
+      "created_at": "2026-12-30T02:46:45Z",
+      "expires_at": "2027-01-06T02:46:44Z",
+      "updated_at": "2026-12-30T02:46:45Z",
+      "digest": "sha256:c400b175d85ba41fe4e6936f87fcfbe4cc6674a29e5b201458325f7bfb698497",
+      "workflow_run": {
+        "id": 52665481081,
+        "repository_id": 1453886161,
+        "head_repository_id": 1453886161,
+        "head_branch": "feat/cyclonedx-sbom",
+        "head_sha": "dff895c66bfd87e10fbe07607551434e6523c2e7"
+      }
+    },
+    {
+      "id": 18203729834,
+      "name": "functional-tests-report",
+      "size_in_bytes": 1183,
+      "url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18203729834",
+      "archive_download_url": "https://api.github.com/repos/taehyeon-git/LayerScope/actions/artifacts/18203729834/zip",
+      "expired": false,
+      "created_at": "2026-12-30T02:46:44Z",
+      "expires_at": "2027-01-06T02:46:43Z",
+      "updated_at": "2026-12-30T02:46:44Z",
+      "digest": "sha256:e19cb71e5b351f6ba4e470b523f8e5bd36b114a212dba8b3877edcfc8a8017e9",
+      "workflow_run": {
+        "id": 52665481081,
+        "repository_id": 1453886161,
+        "head_repository_id": 1453886161,
+        "head_branch": "feat/cyclonedx-sbom",
+        "head_sha": "dff895c66bfd87e10fbe07607551434e6523c2e7"
+      }
+    }
+  ]
+}
