@@ -87,16 +87,18 @@ CycloneDX 1.6 JSON 형식과 패키지 이름·버전·purl을 검증하고, 설
 
 ## 실제 실행 결과
 
-[PR #3](https://github.com/taehyeon-git/LayerScope/pull/3)의 **2026-12-30 UTC / Ubuntu 26.04 / Python 3.14.11** [GitHub Actions 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/52665481081)에서 **Functional Tests·SAST·SCA·SBOM 네 Job이 모두 성공**했습니다. 검증한 구현 커밋은 [`dff895c`](https://github.com/taehyeon-git/LayerScope/commit/dff895c66bfd87e10fbe07607551434e6523c2e7)입니다. [다운로드·집계한 검증 기록](docs/evidence/sbom-github/verification.json).
+[PR #3](https://github.com/taehyeon-git/LayerScope/pull/3)은 **2026-12-30 UTC에 `main`으로 병합**됐습니다. 병합 커밋 [`fb8d2ce`](https://github.com/taehyeon-git/LayerScope/commit/fb8d2ce9f1a21a7a40e6c88ce53e17e41136905a)의 [main Push 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/52667025854)에서 **Functional Tests·SAST·SCA·SBOM 네 Job이 모두 성공**했습니다. 아래 결과는 해당 병합 커밋의 실제 보고서와 Artifact를 내려받아 확인한 기록입니다.
 
-| 원격 Job | Artifact에서 확인한 실제 결과 |
+| main Job | 실제 확인한 결과 |
 | --- | --- |
 | Functional Tests | pytest **48개**, Chrome E2E **7개** 통과; 실패·오류·skip 0 |
 | SAST | **4파일·378 LOC**, findings/errors 0 |
 | SCA | 런타임 **16개**, 생성 도구를 포함한 전체 환경 **74개**; 알려진 취약점·skip 0 |
-| SBOM | 런타임 **16개**, 설치 패키지 16개·활성 제약 **19개** 대조, strict 1.6 schema 유효, 동일 환경 재생성 비교 성공 |
+| SBOM | 런타임 **16개**의 버전·purl과 입력 스냅샷 일치, 설치 패키지 16개·활성 제약 **19개** 대조, strict 1.6 schema 유효, 동일 환경 재생성 비교 성공 |
 
-다섯 Artifact 묶음이 실제 저장됐고 `runtime-sbom`의 필수 네 파일을 내려받아 확인했습니다. [SBOM JSON](docs/evidence/sbom-github/runtime-sbom/sbom.cdx.json), [목록·전이 검증](docs/evidence/sbom-github/runtime-sbom/sbom-validation.json), [strict schema 결과](docs/evidence/sbom-github/runtime-sbom/sbom-schema-validation.json), [입력 스냅샷](docs/evidence/sbom-github/runtime-sbom/sbom-requirements.txt)을 보관합니다. 전체 환경 감사에는 CycloneDX 생성기 `9.0.2`, 라이브러리 `11.14.0`, pip `26.3.1`도 포함됐습니다. 위 결과는 링크한 구현 커밋에 해당하며, 이후 문서·증거 추가 커밋의 검사 결과는 해당 실행에서 확인합니다.
+`main` 실행에서 Artifact 다섯 묶음이 저장됐고, `runtime-sbom`의 **SBOM JSON·목록 검증·스키마 검증·requirements 입력 스냅샷 네 파일**을 모두 다운로드해 확인했습니다. 전체 환경 감사에는 CycloneDX 생성기 `9.0.2`, 라이브러리 `11.14.0`, pip `26.3.1`도 포함됐습니다. Artifact는 실행 페이지에서 확인할 수 있으며 7일 보관합니다.
+
+PR 단계에서도 [구현 커밋 `dff895c` 검사](https://github.com/taehyeon-git/LayerScope/actions/runs/52665481081)와 [최종 PR 검사](https://github.com/taehyeon-git/LayerScope/actions/runs/52666486677)가 모두 성공했습니다. 당시의 [검증 기록](docs/evidence/sbom-github/verification.json), [SBOM JSON](docs/evidence/sbom-github/runtime-sbom/sbom.cdx.json), [목록·전이 검증](docs/evidence/sbom-github/runtime-sbom/sbom-validation.json), [strict schema 결과](docs/evidence/sbom-github/runtime-sbom/sbom-schema-validation.json), [입력 스냅샷](docs/evidence/sbom-github/runtime-sbom/sbom-requirements.txt)은 PR 단계의 원본 증거로 유지합니다.
 
 SBOM 보완의 **2026-12-30 UTC / Windows / Python 3.14.6 로컬 검증**에서 다음 결과를 확인했습니다. [원본 검증 기록](docs/evidence/sbom-local/verification.json).
 
