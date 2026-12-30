@@ -1,0 +1,69 @@
+{
+  "verified_at_utc": "2026-12-30T02:40:53.892580+00:00",
+  "base_commit": "5ce88294ad94f38f1fe55a997b456e7fcafc9cbe",
+  "implementation_branch": "feat/cyclonedx-sbom",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "cyclonedx_bom": "9.0.2",
+  "cyclonedx_python_lib": "11.14.0",
+  "bom_format": "CycloneDX",
+  "spec_version": "1.6",
+  "runtime_components": 16,
+  "installed_runtime_packages_checked": 16,
+  "active_dependency_requirements_checked": 19,
+  "strict_schema_valid": true,
+  "regeneration_byte_identical": true,
+  "sbom_sha256": "07d13eb804e525089470fdf7e2ec390d3ef045b2d6bcf900501574fa784699e4",
+  "unit_api_parser_tests": {
+    "passed": 48,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "duration_seconds": "1.466"
+  },
+  "browser_e2e_tests": {
+    "passed": 7,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "duration_seconds": "15.946"
+  },
+  "bandit": {
+    "source_files": 4,
+    "loc": 378,
+    "findings": 0,
+    "errors": 0
+  },
+  "installed_environment_audit": {
+    "packages": 75,
+    "known_vulnerabilities": 0,
+    "skipped": 0
+  },
+  "validation_commands": [
+    {
+      "command": "python scripts/validate_sbom.py --requirements requirements.txt --sbom reports/sbom.cdx.json --summary reports/sbom-validation.json --check-installed",
+      "expected_exit_code": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/validate_sbom_schema.py reports/sbom.cdx.json --summary reports/sbom-schema-validation.json",
+      "expected_exit_code": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/validate_sbom_schema.py C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\work\\sbom-negative\\hidden-root-package.cdx.json --summary C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\outputs\\LayerScope\\docs\\evidence\\sbom-local\\hidden-root-schema.json",
+      "expected_exit_code": 0,
+      "exit_code": 0
+    }
+  ],
+  "negative_cli_cases_rejected": 4,
+  "github_actions_run_executed_at_this_snapshot": false,
+  "sha256": {
+    "requirements.txt": "0970c91fe4f601c3a347212f3dc69959decbf1a42d783cf05d855cafb29b55f9",
+    "requirements-sbom.txt": "64b01cbb411dca65cd5539fff97c1d966144c5145195240a7fc492d0ff372649",
+    ".github/workflows/security-ci.yml": "75478201e5bb8766f2aa2531fb781cdc563c70c0407b1d50b83d01c2972b1ea5",
+    "scripts/validate_sbom.py": "7c692c5e704c28d3d8a51dc57d651f884db4bca35a0305f18cf1500f248d3beb",
+    "scripts/validate_sbom_schema.py": "30b193bab58b87c5e25692654e69408534d0c3ba276380493bb99ec907624ec9",
+    "tests/test_sbom.py": "44224cbf680f2745d2c1c4ec889e73e5cbc40ac0139105be206e68ae338b9ecd"
+  }
+}

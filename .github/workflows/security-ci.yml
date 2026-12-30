@@ -19,6 +19,8 @@ jobs:
     name: Functional Tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      LAYERSCOPE_E2E_BROWSER_CHANNEL: chrome
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,22 +31,50 @@ jobs:
         with:
           python-version: '3.14'
       - name: Install pinned dependencies
+        id: functional-dependencies
         run: |
-          python -m pip install -r requirements-dev.txt
+          python -m pip install -r requirements-e2e.txt
           python -m pip check
-      - name: Run functional tests
+      - name: Run API, parser and SBOM validator tests
         run: |
           mkdir -p reports
           python -m pytest -q --junitxml=reports/pytest.xml
+      - name: Prepare sandboxed Chrome system dependencies
+        id: browser-dependencies
+        # Keep collecting browser results even when an API/unit test failed.
+        if: ${{ !cancelled() && steps.functional-dependencies.outcome == 'success' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libatomic1
+          python -m playwright install-deps chromium
+          google-chrome --version
+      - name: Run browser E2E tests
+        if: ${{ !cancelled() && steps.browser-dependencies.outcome == 'success' }}
+        run: |
+          mkdir -p reports/e2e
+          python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml
       - name: Print test report
         if: ${{ always() && hashFiles('reports/pytest.xml') != '' }}
         run: cat reports/pytest.xml
+      - name: Print browser E2E report
+        if: ${{ always() && hashFiles('reports/e2e.xml') != '' }}
+        run: cat reports/e2e.xml
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: functional-tests-report
           path: reports/pytest.xml
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload browser E2E evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-e2e-report
+          path: |
+            reports/e2e.xml
+            reports/e2e/
           if-no-files-found: warn
           retention-days: 7
 
@@ -99,7 +129,7 @@ jobs:
       - name: Install pinned dependencies
         id: install-sca-dependencies
         run: |
-          python -m pip install -r requirements-e2e.txt
+          python -m pip install -r requirements-sbom.txt
           python -m pip check
       - name: Audit runtime and transitive dependencies
         # Every known vulnerability fails; unresolved dependency audits fail with --strict.
@@ -132,13 +162,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-  browser-e2e:
-    name: Browser E2E
+  sbom:
+    name: SBOM
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      # The runner's packaged Chrome has an Ubuntu AppArmor sandbox profile.
-      LAYERSCOPE_E2E_BROWSER_CHANNEL: chrome
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -148,30 +175,40 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - name: Install pinned browser test dependencies
+      - name: Install pinned SBOM toolchain
         run: |
-          python -m pip install -r requirements-e2e.txt
+          python -m pip install -r requirements-sbom.txt
           python -m pip check
-      - name: Prepare sandboxed Chrome system dependencies
+      - name: Generate CycloneDX runtime SBOM
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libatomic1
-          python -m playwright install-deps chromium
-          google-chrome --version
-      - name: Run browser E2E tests
+          mkdir -p reports
+          python -m cyclonedx_py requirements requirements.txt --output-format JSON --spec-version 1.6 --output-reproducible --validate --output-file reports/sbom.cdx.json
+          cp requirements.txt reports/sbom-requirements.txt
+      - name: Validate strict schema and exact runtime inventory
         run: |
-          mkdir -p reports/e2e
-          python -m pytest tests/e2e -m e2e -q --junitxml=reports/e2e.xml
-      - name: Print browser E2E report
-        if: ${{ always() && hashFiles('reports/e2e.xml') != '' }}
-        run: cat reports/e2e.xml
-      - name: Upload browser E2E evidence
+          python scripts/validate_sbom_schema.py reports/sbom.cdx.json --summary reports/sbom-schema-validation.json
+          python scripts/validate_sbom.py --requirements requirements.txt --sbom reports/sbom.cdx.json --summary reports/sbom-validation.json --check-installed
+      - name: Verify reproducible generation
+        run: |
+          python -m cyclonedx_py requirements requirements.txt --output-format JSON --spec-version 1.6 --output-reproducible --validate --output-file reports/sbom.repeat.cdx.json
+          cmp reports/sbom.cdx.json reports/sbom.repeat.cdx.json
+      - name: Print SBOM validation reports
+        if: always()
+        run: |
+          for report in reports/sbom-schema-validation.json reports/sbom-validation.json; do
+            if [ -f "$report" ]; then
+              cat "$report"
+            fi
+          done
+      - name: Upload runtime SBOM and validation evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: browser-e2e-report
+          name: runtime-sbom
           path: |
-            reports/e2e.xml
-            reports/e2e/
-          if-no-files-found: warn
+            reports/sbom.cdx.json
+            reports/sbom-validation.json
+            reports/sbom-schema-validation.json
+            reports/sbom-requirements.txt
+          if-no-files-found: error
           retention-days: 7

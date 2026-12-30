@@ -1,0 +1,6 @@
+{
+  "sbom": "reports\\sbom.cdx.json",
+  "schema": "CycloneDX 1.6 JSON (strict)",
+  "valid": true,
+  "errors": []
+}

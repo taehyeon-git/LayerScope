@@ -3,6 +3,8 @@
 검증일: 2026-12-23. 기준 커밋: `79aaa3780a030b0f9d47c2b469a392c35c53e6bc`.
 최초 구현 브랜치: `feat/security-ci` — [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1)로 `main` 병합 완료. 실제 실행 증거는 [evidence/](evidence/)에 보관했다.
 
+이 문서는 초기 보안 CI와 브라우저 보완 단계의 이력이다. 아래 당시 결과는 그대로 보존한다. 현재 SBOM 확장을 포함한 네 Job 구성, 실행 방법과 최신 결과는 [README](../README.md)와 [한국어 기술 가이드](SECURITY_CI_KO.md)를 기준으로 확인한다.
+
 ## 1. 구현 요약
 
 기존 LayerScope에 pytest 기능 테스트, 실제 Chromium 브라우저 E2E, Bandit 정적 보안 분석, pip-audit 의존성 감사를 통합했다. GitHub Actions가 `main` Push와 `main` 대상 Pull Request에서 네 검사를 독립적으로 실행하도록 구성했다. 수동 실행 트리거도 제공한다.

@@ -1,0 +1,7 @@
+{
+  "valid": false,
+  "errors": [
+    "missing transitive pin: uvicorn requires h11"
+  ],
+  "installed_check_requested": true
+}

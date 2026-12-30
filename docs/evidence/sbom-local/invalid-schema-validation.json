@@ -1,0 +1,8 @@
+{
+  "sbom": "C:\\Users\\taehy\\Documents\\Codex\\2026-12-23\\new-chat\\work\\sbom-negative\\unknown-field.cdx.json",
+  "schema": "CycloneDX 1.6 JSON (strict)",
+  "valid": false,
+  "errors": [
+    "Additional properties are not allowed ('unexpectedFieldForNegativeTest' was unexpected)"
+  ]
+}
