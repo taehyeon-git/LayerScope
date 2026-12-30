@@ -87,6 +87,17 @@ CycloneDX 1.6 JSON 형식과 패키지 이름·버전·purl을 검증하고, 설
 
 ## 실제 실행 결과
 
+[PR #3](https://github.com/taehyeon-git/LayerScope/pull/3)의 **2026-12-30 UTC / Ubuntu 26.04 / Python 3.14.11** [GitHub Actions 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/52665481081)에서 **Functional Tests·SAST·SCA·SBOM 네 Job이 모두 성공**했습니다. 검증한 구현 커밋은 [`dff895c`](https://github.com/taehyeon-git/LayerScope/commit/dff895c66bfd87e10fbe07607551434e6523c2e7)입니다. [다운로드·집계한 검증 기록](docs/evidence/sbom-github/verification.json).
+
+| 원격 Job | Artifact에서 확인한 실제 결과 |
+| --- | --- |
+| Functional Tests | pytest **48개**, Chrome E2E **7개** 통과; 실패·오류·skip 0 |
+| SAST | **4파일·378 LOC**, findings/errors 0 |
+| SCA | 런타임 **16개**, 생성 도구를 포함한 전체 환경 **74개**; 알려진 취약점·skip 0 |
+| SBOM | 런타임 **16개**, 설치 패키지 16개·활성 제약 **19개** 대조, strict 1.6 schema 유효, 동일 환경 재생성 비교 성공 |
+
+다섯 Artifact 묶음이 실제 저장됐고 `runtime-sbom`의 필수 네 파일을 내려받아 확인했습니다. [SBOM JSON](docs/evidence/sbom-github/runtime-sbom/sbom.cdx.json), [목록·전이 검증](docs/evidence/sbom-github/runtime-sbom/sbom-validation.json), [strict schema 결과](docs/evidence/sbom-github/runtime-sbom/sbom-schema-validation.json), [입력 스냅샷](docs/evidence/sbom-github/runtime-sbom/sbom-requirements.txt)을 보관합니다. 전체 환경 감사에는 CycloneDX 생성기 `9.0.2`, 라이브러리 `11.14.0`, pip `26.3.1`도 포함됐습니다. 위 결과는 링크한 구현 커밋에 해당하며, 이후 문서·증거 추가 커밋의 검사 결과는 해당 실행에서 확인합니다.
+
 SBOM 보완의 **2026-12-30 UTC / Windows / Python 3.14.6 로컬 검증**에서 다음 결과를 확인했습니다. [원본 검증 기록](docs/evidence/sbom-local/verification.json).
 
 | 실제 실행한 검사 | 결과 |
@@ -104,7 +115,7 @@ SBOM 보완의 **2026-12-30 UTC / Windows / Python 3.14.6 로컬 검증**에서 
 
 기존 구현은 [PR #1](https://github.com/taehyeon-git/LayerScope/pull/1), 브라우저 보완은 [PR #2](https://github.com/taehyeon-git/LayerScope/pull/2)로 `main`에 병합됐습니다. SBOM 추가 전 커밋 `5ce8829`의 [main Push 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51408901031)에서는 당시 네 Job과 기능 30개·E2E 7개가 통과했습니다. 그 실행의 2파일·119 LOC 및 설치 환경 53개를 새 구성의 결과로 재사용하지 않습니다.
 
-원본 로컬·PR·main 기록은 [evidence/](docs/evidence/)와 [구현 보고서](docs/IMPLEMENTATION_REPORT_KO.md)에 보관합니다. 패키지 수는 도구 추가·플랫폼 marker에 따라 달라지며, 당시의 `merged: false` 같은 역사적 상태도 현재 결과로 덮어쓰지 않습니다.
+원본 로컬·PR·main 기록은 [evidence/](docs/evidence/)와 [구현 보고서](docs/IMPLEMENTATION_REPORT_KO.md)에 보관합니다. 이번 전체 환경의 Windows 75개와 Ubuntu 74개 차이는 Windows 전용 `colorama` 때문입니다. 패키지 수는 도구 추가·플랫폼 marker에 따라 달라지며, 당시의 `merged: false` 같은 역사적 상태도 현재 결과로 덮어쓰지 않습니다.
 
 ## 취약점 수정 사례
 

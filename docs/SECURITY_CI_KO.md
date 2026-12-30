@@ -172,6 +172,27 @@ Artifact 이름과 Job 수는 다르다. Functional Tests 한 Job이 기능·브
 
 ## 6. 실제 실행 결과와 역사적 기록
 
+### SBOM 추가 PR의 실제 GitHub Actions 검증
+
+[PR #3](https://github.com/taehyeon-git/LayerScope/pull/3)의 [실행 52665481081](https://github.com/taehyeon-git/LayerScope/actions/runs/52665481081)은 **2026-12-30 02:46 UTC / Ubuntu 26.04 / Python 3.14.11**에서 **Functional Tests·SAST·SCA·SBOM 네 Job 모두 성공**했다. 검증 소스는 [`dff895c66bfd87e10fbe07607551434e6523c2e7`](https://github.com/taehyeon-git/LayerScope/commit/dff895c66bfd87e10fbe07607551434e6523c2e7)이다. [GitHub API 상태 기록](evidence/sbom-github/github-api.json)과 [다운로드·재검증 집계](evidence/sbom-github/verification.json)를 함께 보관한다. 이 결과는 해당 구현 커밋의 검사이며, 이후 문서·증거 추가 커밋의 상태는 그 커밋의 실행에서 확인한다.
+
+| Job·검사 | 실제 결과 | 다운로드한 증거 |
+| --- | --- | --- |
+| Functional Tests · 기본 pytest | **48개 통과**, 실패·오류·skip 0 | [JUnit](evidence/sbom-github/functional-tests-report/pytest.xml) |
+| Functional Tests · Chrome E2E | **7개 통과**, 실패·오류·skip 0; sandbox 활성 | [JUnit](evidence/sbom-github/browser-e2e-report/e2e.xml) |
+| SAST | **4파일·378 LOC**, findings/errors 0 | [Bandit JSON](evidence/sbom-github/sast-report/bandit.json) |
+| SCA · 런타임 | **16개**, 알려진 취약점·skip 0 | [감사 JSON](evidence/sbom-github/sca-report/pip-audit.json) |
+| SCA · 전체 환경 | **74개**, 알려진 취약점·skip 0 | [감사 JSON](evidence/sbom-github/sca-report/pip-audit-dev.json) |
+| SBOM · strict schema | CycloneDX 1.6 JSON 유효 | [스키마 검증](evidence/sbom-github/runtime-sbom/sbom-schema-validation.json) |
+| SBOM · 목록·전이 검증 | 고정 16개 = component 16개, 설치 패키지 16개·활성 제약 19개 확인 | [목록 검증](evidence/sbom-github/runtime-sbom/sbom-validation.json) |
+| SBOM · 재생성 | 같은 Ubuntu 환경에서 두 번째 생성과 바이트 비교 성공 | [Job·Step 상태](evidence/sbom-github/github-api.json) |
+
+전체 환경 감사에는 `cyclonedx-bom==9.0.2`, `cyclonedx-python-lib==11.14.0`, `pip==26.3.1`이 실제 포함됐다. 다섯 Artifact 묶음이 저장됐고, `runtime-sbom` 안의 [SBOM JSON](evidence/sbom-github/runtime-sbom/sbom.cdx.json), [입력 스냅샷](evidence/sbom-github/runtime-sbom/sbom-requirements.txt), 위의 검증 JSON 두 개를 모두 내려받아 확인했다. 다운로드한 SBOM의 로컬 재검증도 성공했다.
+
+Windows 로컬의 전체 환경 **75개**와 Ubuntu의 **74개** 차이는 Windows 전용 `colorama` 때문이다. 두 SBOM의 JSON 내용은 같았지만 줄바꿈 차이로 바이트와 SHA256은 달랐다. 재생성 비교가 입증한 범위는 각각의 동일 입력·도구·실행 환경이다.
+
+### SBOM 추가 전 main 기록
+
 SBOM 추가 전 `main` 커밋 `5ce88294ad94f38f1fe55a997b456e7fcafc9cbe`의 [Push 실행](https://github.com/taehyeon-git/LayerScope/actions/runs/51408901031)은 당시 Functional Tests·Browser E2E·SAST·SCA 네 Job이 모두 성공했다. 실제 결과는 기능 **30개**, 브라우저 **7개** 통과, Bandit **2파일·119 LOC·finding/error 0**, 런타임 **16개**, 설치 환경 **53개·취약점/skip 0**이었다. Chrome **159.0.8154.58**과 sandbox 설정도 artifact에서 확인했다.
 
 ### SBOM 보완의 실제 로컬 검증
@@ -199,7 +220,7 @@ SBOM 추가 전 `main` 커밋 `5ce88294ad94f38f1fe55a997b456e7fcafc9cbe`의 [Pus
 | 알 수 없는 최상위 필드 추가 | strict schema의 추가 속성 제한 위반 | 1 |
 | `metadata.component`에 별도 라이브러리 패키지 숨김 | 스키마는 유효하지만 런타임 목록 범위 위반 | 1 |
 
-[부정 검증 실행 기록](evidence/sbom-local/negative-validation.json)은 네 경우가 예상한 실패 코드로 거부됐음을 보여준다. 특히 `h11` 사례는 입력과 SBOM이 서로 일치하기만 하면 충분하지 않고 활성 전이 의존성도 대조해야 하는 이유를 검증한다. 숨은 metadata 패키지의 [스키마 결과](evidence/sbom-local/hidden-root-schema.json)는 유효하지만 [목록 결과](evidence/sbom-local/hidden-root-validation.json)는 실패하므로, 형식 검사와 내용 정확성 검사를 별도로 유지해야 함을 입증한다. 이 결과를 새 PR의 원격 실행 결과와 혼동하지 않는다.
+[부정 검증 실행 기록](evidence/sbom-local/negative-validation.json)은 네 경우가 예상한 실패 코드로 거부됐음을 보여준다. 특히 `h11` 사례는 입력과 SBOM이 서로 일치하기만 하면 충분하지 않고 활성 전이 의존성도 대조해야 하는 이유를 검증한다. 숨은 metadata 패키지의 [스키마 결과](evidence/sbom-local/hidden-root-schema.json)는 유효하지만 [목록 결과](evidence/sbom-local/hidden-root-validation.json)는 실패하므로, 형식 검사와 내용 정확성 검사를 별도로 유지해야 함을 입증한다. 이 네 부정 검증은 로컬 CLI 실험이며 위 PR 실행의 정상 SBOM 검증과 구분한다.
 
 이전 결과는 삭제하거나 현재 상태로 덮어쓰지 않는다.
 

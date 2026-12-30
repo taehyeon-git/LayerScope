@@ -1,0 +1,7 @@
+{
+  "channel": "chrome",
+  "version": "159.0.8154.58",
+  "headless": true,
+  "chromium_sandbox_enabled": true,
+  "user_browser_profile_used": false
+}
